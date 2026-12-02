@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Retired case study (Rentalica, shut down 2026-12-02): old links land on Work.
+      { source: "/rentalica", destination: "/work", permanent: true },
+      { source: "/hr/rentalica", destination: "/hr/work", permanent: true },
       // One canonical URL per English page: /en/x lives at /x.
       { source: "/en", destination: "/", permanent: true, missing: visitorOnly },
       { source: "/en/:path*", destination: "/:path*", permanent: true, missing: visitorOnly },

@@ -29,7 +29,7 @@ A multimodal model on local hardware reviews every design at publish time. It re
 
 ### Rentalica: parity before progress
 
-[Rentalica](/rentalica) was a decade-old PHP rent-a-car system rebuilt as a modern SaaS. The generator there was a coding agent. The verifier was a rule: *change the technology or change the product, never both at once.*
+Rentalica was a decade-old PHP rent-a-car system rebuilt as a modern SaaS. The generator there was a coding agent. The verifier was a rule: *change the technology or change the product, never both at once.*
 
 Before anything new was allowed, the rebuild had to be provably identical to the old system. Automated cross-database checks compared row counts and records between the old MySQL and the new PostgreSQL until they matched. The same instinct shows up in the product itself. Every AI-generated SQL query is parsed into a syntax tree, and anything touching a table outside the approved set is rejected before it reaches the database.
 

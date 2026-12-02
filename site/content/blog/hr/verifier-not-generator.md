@@ -29,7 +29,7 @@ Multimodalni model koji radi na lokalnom hardveru pregledava svaki dizajn prilik
 
 ### Rentalica: prvo jednako, onda bolje
 
-[Rentalica](/hr/rentalica) je bila deset godina star PHP sustav za rent-a-car koji smo iznova izgradili kao moderan SaaS. Generator je ovdje bio coding agent, a provjeravač jedno pravilo: *mijenjaj tehnologiju ili mijenjaj proizvod, nikad oboje odjednom.*
+Rentalica je bila deset godina star PHP sustav za rent-a-car koji smo iznova izgradili kao moderan SaaS. Generator je ovdje bio coding agent, a provjeravač jedno pravilo: *mijenjaj tehnologiju ili mijenjaj proizvod, nikad oboje odjednom.*
 
 Prije bilo kakvih novosti nova je verzija morala dokazano raditi isto kao stari sustav. Automatske provjere uspoređivale su broj redaka i same zapise u starom MySQL-u i novom PostgreSQL-u sve dok se nisu poklopili. Isti pristup vidi se i u samom proizvodu: svaki SQL upit koji generira AI parsira se u sintaksno stablo, a upit koji dira tablicu izvan odobrenog skupa odbija se prije nego što stigne do baze.
 

@@ -15,7 +15,6 @@ const slugs = [
   "bridj",
   "barcoder",
   "aimito",
-  "rentalica",
   "mojkraj",
   "overserved",
   "tvrtko",

@@ -54,7 +54,6 @@ Case studies, listed in the order they appear in the homepage **Work** section:
 | `bridj.html` | AI marketing intelligence — tech-lead consulting engagement |
 | `barcoder.html` | An encyclopedia of QR, barcode and visual-code standards |
 | `aimito.html` | Comic-book apparel brand for developers, built around a content engine |
-| `rentalica.html` | A decade-old PHP rent-a-car system rebuilt as a multi-tenant SaaS |
 | `overserved.html` | A tower-defense game, as a test of how far AI-assisted development goes |
 | `tvrtko.html` | Croatian business intelligence platform |
 | `country-guides.html` | Multi-tenant travel-guide platform — fourteen branded guide sites from one codebase, AI-written content |
@@ -77,7 +76,7 @@ Research (its own homepage band + nav item, kept distinct from the Work grid):
 ### Croatian (`/hr/`)
 
 `hr/` holds a Croatian counterpart for every page above except `brand-guide.html`
-and the deck, at the same slug: `/rentalica` ↔ `/hr/rentalica`, `/` ↔ `/hr/`.
+and the deck, at the same slug: `/aimito` ↔ `/hr/aimito`, `/` ↔ `/hr/`.
 See [Languages](#languages).
 
 ## Supporting files
@@ -111,7 +110,7 @@ They define the visual system and the copy voice, and the existing pages follow 
 - During the migration phase, edit the legacy root HTML/CSS/assets, then run
   `npm run migrate` or `npm run build` to regenerate `src/pages` and `public`.
 - Shared styles live in `styles.css`. Page-specific styles go in a `<style>` block in
-  that page's `<head>` — see `rentalica.html` or `titlomat.html`.
+  that page's `<head>` — see `aimito.html` or `titlomat.html`.
 - Case study pages share a structure: breadcrumb, tag pill, title, CTAs, hero image
   showcase, stats bar, content sections, gradient CTA block, footer.
 - Every page carries the same nav, mobile nav, footer, and the nav-scroll and
@@ -148,8 +147,8 @@ Workflow:
 
 ### Adding a case study
 
-1. Copy an existing case study page as the starting point — `rentalica.html` and
-   `aimito.html` are the most complete examples.
+1. Copy an existing case study page as the starting point — `aimito.html` and
+   `titlomat.html` are the most complete examples.
 2. Add a `.project-card` to the Work section of `index.html`, and renumber the
    `<!-- Project N: … -->` comments.
 3. Add the page to the footer **Work** list in `partials/footer.html`, then run
@@ -273,14 +272,14 @@ tree under `/hr/`, page for page, at the same slugs.
 | Source | `*.html` | `hr/*.html` |
 | Partials | `partials/` | `partials/hr/` |
 | Homepage | `/` | `/hr/` |
-| Case study | `/rentalica` | `/hr/rentalica` |
+| Case study | `/aimito` | `/hr/aimito` |
 
 **Adding a page to the Croatian tree**
 
 ```bash
-node tools/scaffold-locale.mjs hr rentalica.html   # or omit the file for all missing pages
+node tools/scaffold-locale.mjs hr aimito.html   # or omit the file for all missing pages
 python3 scripts/sync_shared.py                     # swap in the Croatian nav/footer
-# then translate the copy in hr/rentalica.html
+# then translate the copy in hr/aimito.html
 ```
 
 `scaffold-locale.mjs` copies the English page and fixes the mechanical parts:
@@ -305,7 +304,7 @@ and downscale, dismissing the target site's cookie bar first.
 **Rules that the build enforces** (`npm run test:i18n`):
 
 - **Croatian pages use root-absolute URLs** — `/styles.css`, `/images/x.jpg`,
-  `/hr/rentalica`. A relative `styles.css` resolves to `/hr/styles.css` and 404s.
+  `/hr/aimito`. A relative `styles.css` resolves to `/hr/styles.css` and 404s.
 - **Every English page has a Croatian counterpart** at the same slug, and both
   carry reciprocal `hreflang` (`en`, `hr`, `x-default` → English) plus their own
   canonical, `og:url` and `og:locale`.
@@ -357,7 +356,7 @@ DEPLOY_HOST=<ssh-alias> [DEPLOY_PATH=/var/www/lumiverse.hr] ./deploy.sh
 
 Nginx should serve `/var/www/lumiverse.hr/current`; see
 `nginx/lumiverse.hr.conf`. The canonical routes are extensionless:
-`/rentalica`, `/titlomat`, etc. Requests for `/slug.html` and `/index.html`
+`/aimito`, `/titlomat`, etc. Requests for `/slug.html` and `/index.html`
 redirect permanently to `/slug` and `/`, and the same holds under `/hr/` — see
 [Languages](#languages) for the Croatian rules.
 
