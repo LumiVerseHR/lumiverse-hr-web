@@ -13,7 +13,7 @@ checked and synced too — no false positives.
 
 Partials may contain the placeholder {{alt_url}}, which is replaced per page
 with the URL of that page's counterpart in the other language (the language
-switcher in the nav). index.html <-> /hr/, rentalica.html <-> /hr/rentalica.
+switcher in the nav). index.html <-> /hr/, aimito.html <-> /hr/aimito.
 
 Pages with an intentionally different/minimal chrome (404, brand-guide) are
 skipped.

@@ -8,8 +8,8 @@ import path from "node:path";
 const partialDirs = { en: "partials", hr: "partials/hr" };
 
 // The English partials use page-relative links (index.html#work,
-// rentalica.html) because they sit in root-level pages. Under /blog/ those
-// would resolve to /blog/rentalica.html, so make every one root-absolute and
+// aimito.html) because they sit in root-level pages. Under /blog/ those
+// would resolve to /blog/aimito.html, so make every one root-absolute and
 // extensionless — the same form the migrate step gives the other pages.
 function absolutize(html) {
   return html.replace(/(href|src)="([^"]+)"/g, (full, attr, value) => {
