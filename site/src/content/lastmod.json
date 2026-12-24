@@ -1,9 +1,9 @@
 {
   "/": "2026-10-21",
   "/work": "2026-12-24",
-  "/services": "2026-10-23",
+  "/services": "2026-12-02",
   "/packages": "2026-12-24",
-  "/pricing": "2026-10-23",
+  "/pricing": "2026-12-02",
   "/research": "2026-10-11",
   "/studio": "2026-10-11",
   "/contact": "2026-10-11",
@@ -29,7 +29,6 @@
   "/mojkraj": "2026-10-23",
   "/overserved": "2026-10-11",
   "/pitaj-lider": "2026-10-11",
-  "/rentalica": "2026-10-12",
   "/titlomat": "2026-10-11",
   "/tvrtko": "2026-10-11",
   "en:/blog/a-judge-that-mostly-agrees": "2026-10-09",
@@ -39,7 +38,7 @@
   "en:/blog/laser-cut-hero": "2026-10-10",
   "en:/blog/lider-translations-pipeline": "2026-10-09",
   "en:/blog/the-judge-failed-croatian": "2026-10-09",
-  "en:/blog/verifier-not-generator": "2026-10-09",
+  "en:/blog/verifier-not-generator": "2026-12-02",
   "hr:/blog/a-judge-that-mostly-agrees": "2026-10-11",
   "hr:/blog/blueprint-to-archviz": "2026-12-24",
   "hr:/blog/distilling-jev-for-mojkraj-triage": "2026-12-24",
@@ -47,5 +46,5 @@
   "hr:/blog/laser-cut-hero": "2026-12-24",
   "hr:/blog/lider-translations-pipeline": "2026-10-11",
   "hr:/blog/the-judge-failed-croatian": "2026-10-11",
-  "hr:/blog/verifier-not-generator": "2026-10-11"
+  "hr:/blog/verifier-not-generator": "2026-12-02"
 }
