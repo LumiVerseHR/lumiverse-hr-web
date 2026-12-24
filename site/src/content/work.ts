@@ -152,13 +152,6 @@ export const workIndex: WorkItem[] = [
     fact: { en: "463 standards across 197 countries", hr: "463 standarda iz 197 zemalja" },
   },
   {
-    slug: "rentalica",
-    name: "Rentalica",
-    image: "/work/rentalica-landing.jpg",
-    kind: { en: "Legacy modernisation", hr: "Modernizacija naslijeđenog sustava" },
-    fact: { en: "A decade on PHP 5.6, rebuilt as multi-tenant SaaS", hr: "Desetljeće na PHP-u 5.6, prepisano u multi-tenant SaaS" },
-  },
-  {
     slug: "aimito",
     name: "The Aimito",
     image: "/work/aimito-landing.jpg",

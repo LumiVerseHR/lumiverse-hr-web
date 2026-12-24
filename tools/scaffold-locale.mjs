@@ -2,7 +2,7 @@
 // correct: locale meta, canonical/og:url, structured-data URLs, and the
 // root-absolute paths a page one directory down needs.
 //
-//   node tools/scaffold-locale.mjs hr rentalica.html
+//   node tools/scaffold-locale.mjs hr aimito.html
 //   node tools/scaffold-locale.mjs hr            # every page without a copy yet
 //
 // The text is left in English on purpose — translating it is the human step.

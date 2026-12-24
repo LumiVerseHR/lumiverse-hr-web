@@ -328,7 +328,6 @@ export const packages = [
     group: "system",
     icon: "fa-tools",
     price: { from: 18000, per: "setup", then: 180 },
-    proof: "rentalica",
     en: {
       name: "Custom Internal Tool",
       summary: "A tool built around how your company actually works: your data, your processes, your language.",
@@ -338,7 +337,6 @@ export const packages = [
         "An AI assistant that queries your data, read-only",
         "Document scanning and archive, kept in-house"
       ],
-      proof: "Rentalica: analytics, a CRM and a read-only AI assistant, built into a rent-a-car system",
       cta: "Ask About a Tool",
       priceNote: "AI token and hosting usage billed separately, at cost."
     },
@@ -351,7 +349,6 @@ export const packages = [
         "AI asistent koji pretražuje Vaše podatke, samo za čitanje",
         "Skeniranje i arhiva dokumenata, unutar tvrtke"
       ],
-      proof: "Rentalica: analitika, CRM i AI asistent samo za čitanje, ugrađeni u rent-a-car sustav",
       cta: "Pitajte za alat",
       priceNote: "Potrošnja AI tokena i hosting naplaćuju se zasebno, po stvarnom trošku."
     }
@@ -361,7 +358,6 @@ export const packages = [
     group: "system",
     icon: "fa-sync-alt",
     price: { from: 8900, per: "month" },
-    proof: "rentalica",
     en: {
       name: "Legacy System Rebuild",
       summary: "Old, undocumented software rebuilt on a modern stack, without losing a record or a user.",
@@ -371,7 +367,6 @@ export const packages = [
         "Automated tests guarding the rebuild",
         "A rehearsed cutover you can roll back"
       ],
-      proof: "Rentalica: 10+ years of data migrated, 0 password resets",
       cta: "Ask About a Rebuild"
     },
     hr: {
@@ -383,7 +378,6 @@ export const packages = [
         "Automatski testovi koji čuvaju obnovu",
         "Uvježban prelazak koji se može vratiti"
       ],
-      proof: "Rentalica: preneseno 10+ godina podataka, 0 resetiranja lozinki",
       cta: "Pitajte za obnovu"
     }
   }

@@ -22,7 +22,7 @@ const blog = defineCollection({
       date: z.coerce.date(),
       updated: z.coerce.date().optional(),
       tags: z.array(z.string()).max(4).default([]),
-      // A case-study slug ("rentalica"), linked at the foot of the post.
+      // A case-study slug ("aimito"), linked at the foot of the post.
       related: z
         .array(z.string().refine((slug) => existsSync(`${slug}.html`), "no such case study page"))
         .default([]),

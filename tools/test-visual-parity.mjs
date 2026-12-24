@@ -8,7 +8,7 @@ import { pricingStrip } from "./pricing-embed.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
-const routes = ["/", "/rentalica", "/titlomat", "/country-guides", "/hr/", "/hr/rentalica"];
+const routes = ["/", "/aimito", "/titlomat", "/country-guides", "/hr/", "/hr/aimito"];
 const viewports = [
   { name: "desktop", width: 1440, height: 1000 },
   { name: "mobile", width: 390, height: 900 }

@@ -55,7 +55,7 @@ Visitors evaluate the studio by reading case studies, looking at real product sc
 ## Evidence on Hand
 
 - **Homepage flagships:** Moj Kolega (`moj-kolega.html`, `images/mojkolega-*`), Bridj (`bridj.html`, `images/bridj-*`) and the air-laser research (`air-laser.html`, `images/airlaser-*`).
-- **Other case studies:** Lider Translations (about 1.4M articles, 10 languages, 11 sites), Barcoder (463 standards, 197 countries, 1,076 wallets), The Aimito (889 designs), Rentalica, MOJ KRAJ., Overserved (7 worlds, 140 levels, 605 assets), ARMY Adria, Country Guides (14 sites), Tvrtko.ai (200,000+ companies), Pitaj Lider, Lider Digital Archive (50,000+ articles). Screenshots are in `images/`.
+- **Other case studies:** Lider Translations (about 1.4M articles, 10 languages, 11 sites), Barcoder (463 standards, 197 countries, 1,076 wallets), The Aimito (889 designs), MOJ KRAJ., Overserved (7 worlds, 140 levels, 605 assets), ARMY Adria, Country Guides (14 sites), Tvrtko.ai (200,000+ companies), Pitaj Lider, Lider Digital Archive (50,000+ articles). Screenshots are in `images/`.
 - **Products:** Titlomat (`titlomat.html`), Tvrtko.ai, Moj Kolega.
 - **Blog posts:** `src/content/blog/en/`.
 - **Absent, and must not be invented:** testimonials, client logos, awards, press, team size beyond the founder, and any number not traceable to the repo or a live case study.
