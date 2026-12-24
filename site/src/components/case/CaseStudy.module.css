@@ -874,6 +874,13 @@
     grid-template-rows: auto;
   }
 
+  /* Its own line, so the title can't re-wrap and push the page as each font weight arrives. */
+  .titleNote {
+    display: block;
+    margin-top: 0.35em;
+    line-height: 1.2;
+  }
+
   .heroExhibit {
     margin-top: 28px;
   }

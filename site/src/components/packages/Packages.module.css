@@ -257,7 +257,7 @@
 .customNote {
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(64px, 7vw, 112px) var(--gutter) 0;
+  padding: clamp(64px, 7vw, 112px) var(--gutter);
   color: var(--text-soft);
   font-size: 17px;
 }
