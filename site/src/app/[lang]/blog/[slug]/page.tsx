@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
     ...seo({
       lang,
       path: `/blog/${slug}`,
-      title: `${m.title} | LumiVerse`,
+      title: `${m.seoTitle ?? m.title} | LumiVerse`,
       description: m.description,
       image: m.image,
       langs: m.langs,

@@ -1,5 +1,6 @@
 ---
 title: Svaki očiti popravak samo je pogoršao naše hrvatske titlove
+seoTitle: "Svaki očiti popravak pogoršao je hrvatske titlove"
 description: Testirali smo Whisper na stvarnim hrvatskim podcastima i isprobali svaki očiti popravak. Nijedan nije pomogao, a tjednima kasnije jedan smo ipak pustili u rad.
 date: 2026-08-27
 tags: [Build Log, Speech AI]
