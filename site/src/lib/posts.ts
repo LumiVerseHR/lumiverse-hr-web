@@ -8,6 +8,8 @@ import { locales, type Locale } from "@/i18n/config";
 export type PostMeta = {
   slug: string;
   title: string;
+  // A shorter <title> for search results, when the headline runs past 65 characters.
+  seoTitle?: string;
   description: string;
   date: string;
   updated?: string;
@@ -51,6 +53,7 @@ async function load(file: string, lang: Locale, langs: Locale[]) {
   const meta: PostMeta = {
     slug: file.replace(/\.md$/, ""),
     title: String(d.title),
+    seoTitle: d.seoTitle ? String(d.seoTitle) : undefined,
     description: String(d.description),
     date: isoDay(d.date),
     updated: d.updated ? isoDay(d.updated) : undefined,

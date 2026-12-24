@@ -13,6 +13,7 @@ const visitorOnly = [{ type: "header" as const, key: "x-lv-rewrite" }];
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  poweredByHeader: false,
   outputFileTracingRoot: appRoot,
   turbopack: { root: appRoot },
   cacheComponents: true,
@@ -51,6 +52,8 @@ const nextConfig: NextConfig = {
 
   async headers() {
     const security = [
+      // No script or style rules: static pages can't carry nonces, so those would need 'unsafe-inline' anyway.
+      { key: "Content-Security-Policy", value: "base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

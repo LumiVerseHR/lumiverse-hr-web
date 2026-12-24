@@ -1,5 +1,6 @@
 ---
 title: Kako smo laserom izrezali naslovnicu iz Blender rendera
+seoTitle: "Naslovnica laserom izrezana iz Blender rendera"
 description: Tri uređaja, zlatni žičani modeli i figurice s makete, izrađeni u Blenderu uz AI agenta i animirani bez WebGL-a. I bug sa sjenom koji je tražio četiri pokušaja.
 date: 2026-10-10
 tags: [Build Log, Agentic Engineering]

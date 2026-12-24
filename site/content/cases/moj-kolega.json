@@ -35,7 +35,7 @@
       },
       {
         "src": "/work/moj-kolega/mojkolega-3.jpg",
-        "alt": "The five jobs Moj Kolega does - grounded answers, recommendations, lead capture and five languages, all from the shop's own data",
+        "alt": "The five jobs Moj Kolega does - grounded answers, recommendations, lead capture and eight languages, all from the shop's own data",
         "width": 1440,
         "height": 900
       }
@@ -46,7 +46,7 @@
         "label": "Answering customers, day and night"
       },
       {
-        "value": "5",
+        "value": "8",
         "label": "Languages it detects and replies in"
       },
       {
@@ -107,7 +107,7 @@
               },
               {
                 "title": "Speaks Your Customers' Language",
-                "body": "Detects the visitor's language on every message and replies in it – Croatian, English, Slovenian, Serbian and German.",
+                "body": "Detects the visitor's language on every message and replies in it – Croatian, English, Slovenian, Serbian, Bosnian, German, Italian and Hungarian.",
                 "meta": "05"
               },
               {
@@ -205,7 +205,7 @@
       },
       {
         "src": "/work/moj-kolega/hr-mojkolega-3.jpg",
-        "alt": "Pet poslova koje Moj Kolega obavlja - utemeljeni odgovori, preporuke, prikupljanje upita i pet jezika, sve iz podataka same trgovine",
+        "alt": "Pet poslova koje Moj Kolega obavlja - utemeljeni odgovori, preporuke, prikupljanje upita i osam jezika, sve iz podataka same trgovine",
         "width": 1440,
         "height": 900
       }
@@ -216,7 +216,7 @@
         "label": "Odgovara kupcima, danju i noću"
       },
       {
-        "value": "5",
+        "value": "8",
         "label": "Jezika koje prepoznaje i na kojima odgovara"
       },
       {
@@ -277,7 +277,7 @@
               },
               {
                 "title": "Govori jezikom Vaših kupaca",
-                "body": "Na svakoj poruci prepoznaje jezik posjetitelja i odgovara na njemu — hrvatski, engleski, slovenski, srpski i njemački.",
+                "body": "Na svakoj poruci prepoznaje jezik posjetitelja i odgovara na njemu — hrvatski, engleski, slovenski, srpski, bosanski, njemački, talijanski i mađarski.",
                 "meta": "05"
               },
               {

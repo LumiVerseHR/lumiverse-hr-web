@@ -1,5 +1,6 @@
 ---
 title: Kako smo za 0,10 $ destilirali Jev za trijažu MOJ KRAJ.-a
+seoTitle: "Kako smo za 0,10 $ destilirali Jev za MOJ KRAJ."
 description: Model od 322M na našem GPU-u sad donosi većinu trijažnih odluka MOJ KRAJ.-a. Naučio je iz Jevovih odgovora vrijednih 0,10 $ i izjednačen je s LLM-om.
 date: 2026-09-22
 tags: [Build Log, AI Evaluation]

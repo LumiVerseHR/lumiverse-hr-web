@@ -5,127 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Unlisted: shared by link only. Not in the sitemap, not linked from any page. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Small Studio, Unreasonable Range | LumiVerse</title>
+  <title>Human Judgement. AI Speed. | LumiVerse</title>
   <meta name="description" content="A 22-second look at LumiVerse, the AI product studio in Zagreb.">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#050508">
+  <meta name="theme-color" content="#0e0f12">
 
-  <link rel="stylesheet" href="/styles.75cb383d.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=optional" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Values from MOTION.md: #050508 canvas, glass frame, one gradient word. */
-    .reel {
+    /* Values from MOTION.md: gallery wall, lamplight from above, a framed exhibit. */
+    * { box-sizing: border-box; margin: 0; }
+    html { color-scheme: dark; }
+    body {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2.5rem;
-      padding: 3rem 0;
-      position: relative;
-      overflow: hidden;
+      background: radial-gradient(ellipse 60% 55% at 60% 0%, rgb(255 210 166 / 0.13), transparent 72%) no-repeat #0e0f12;
+      color: #f7f7f6;
+      font-family: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .reel::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 75% 15%, rgba(255, 77, 77, 0.1), transparent 55%);
-      pointer-events: none;
+    main { max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 2.6vw, 40px) 64px; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid #ff4d4d; outline-offset: 4px; }
+    .logo { display: inline-block; font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; text-decoration: none; white-space: nowrap; }
+    .logo svg { width: 1.1812em; height: 0.9844em; margin-right: 0.2756em; vertical-align: -0.0394em; fill: #ff4d4d; }
+    .logo i { display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.14em; border-radius: 50%; background: #ff4d4d; }
+    h1 { margin: 48px 0 32px; font-size: clamp(40px, 5.2vw, 84px); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
+    .frame {
+      padding: 14px;
+      background: #0a0a0b;
+      outline: 1px solid rgb(255 255 255 / 0.07);
+      box-shadow: 0 34px 70px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 210 166 / 0.16);
     }
-
-    .reel .container {
-      position: relative;
-      max-width: 1200px;
-    }
-
-    .reel-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .reel-top .project-tag {
-      white-space: nowrap;
-    }
-
-    .reel-title {
-      font-size: clamp(2.25rem, 6vw, 4.5rem);
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-    }
-
-    .reel-frame {
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: var(--bg-secondary);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-    }
-
-    .reel-frame video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: var(--bg-primary);
-    }
-
-    .reel-caption {
-      margin-top: 1.75rem;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .reel-caption p {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      line-height: 1.65;
-      max-width: 60ch;
-    }
+    .mat { padding: 6px; background: #1d1c1a; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111116; }
+    .caption { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px 48px; margin-top: 40px; }
+    .caption p { max-width: 62ch; color: #cacaca; font-size: 18px; line-height: 1.55; }
+    .cta { padding: 16px 28px; background: #e03131; color: #fff; font-size: 17px; font-weight: 500; text-decoration: none; transition: background 160ms ease-out; }
+    .cta:hover { background: #c42b2b; }
+    @media (max-width: 600px) { .frame { padding: 8px; } }
   </style>
 </head>
 <body>
-  <main class="reel">
-    <div class="container">
-      <div class="reel-top">
-        <a href="/" class="nav-logo">
-          <span class="nav-logo-dot"></span>
-          LumiVerse
-        </a>
-        <span class="project-tag">AI Product Studio &middot; Zagreb</span>
-      </div>
-
-      <h1 class="reel-title">Small studio, unreasonable <span class="gradient-text">range.</span></h1>
-    </div>
-
-    <div class="container">
-      <div class="reel-frame">
-        <video controls playsinline preload="metadata" poster="/assets/reel/38bf03/poster.jpg" width="1920" height="1080">
-          <source src="/assets/reel/38bf03/lumiverse-reel.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="reel-caption">
-        <p>
-          An AI employee for webshops, one Croatian newsroom published in 10 languages, a 140-level game built in three weeks, and 12 travel sites running on one codebase. Generation is cheap; judgement isn't. That's the part we build.
-        </p>
-        <a href="/" class="btn btn-ghost">
-          lumiverse.hr <span aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
+  <main>
+    <a href="/" class="logo" aria-label="LumiVerse"><svg viewBox="0 0 480 400" aria-hidden="true"><path d="M0 0 112 0 112 288 223.47 288 276.81 384 16 384 0 368ZM128 32 227.68 32 368.06 284.69 304 400 239.94 284.69 267.39 235.27 258.24 218.8 230.79 268.22 128 83.2ZM380.32 32 480 32 480 83.2 377.21 268.22 313.15 152.9Z"/></svg>LumiVerse<i></i></a>
+    <h1>Human Judgement.<br>AI Speed.</h1>
+    <div class="frame"><div class="mat">
+      <video controls playsinline preload="metadata" poster="/assets/reel/19d1ce/poster.jpg" width="1920" height="1080" aria-label="LumiVerse launch video, 22 seconds, music only">
+        <source src="/assets/reel/19d1ce/lumiverse-reel.mp4" type="video/mp4">
+      </video>
+    </div></div>
+    <div class="caption">
+      <p>MOJ KRAJ. runs 23 checks and steps from wire to front page, Country Guides runs 14 travel guide sites on one codebase, and Overserved has 140 levels, built in about three weeks. Generation is cheap. Judgement isn’t.</p>
+      <a href="/contact" class="cta">Start a Project <span aria-hidden="true">&rarr;</span></a>
     </div>
   </main>
 </body>
