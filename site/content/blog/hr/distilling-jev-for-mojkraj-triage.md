@@ -5,7 +5,7 @@ description: Model od 322M na našem GPU-u sad donosi većinu trijažnih odluka 
 date: 2026-09-22
 tags: [Build Log, AI Evaluation]
 related: [mojkraj]
-image: /images/og/mojkraj.jpg
+image: /og/blog/distilling-jev-for-mojkraj-triage.jpg
 ---
 
 [MOJ KRAJ.](/hr/mojkraj) hrvatski je news portal koji piše AI pod ljudskim uredničkim nadzorom. O svakoj stavci koja stigne u redakciju donosi se trijažna odluka prije nego što itko o njoj napiše ijedan redak. To je otprilike 13.000 stavki tjedno iz 145 izvora.

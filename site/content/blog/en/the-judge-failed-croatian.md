@@ -4,10 +4,12 @@ description: Our eval judge failed a correct answer 12 times in a row. The agent
 date: 2026-09-03
 tags: [Agentic Engineering, AI Evaluation]
 related: [moj-kolega]
-image: /images/og/moj-kolega.jpg
+image: /og/blog/the-judge-failed-croatian.jpg
 ---
 
 [Moj Kolega](/moj-kolega) is our AI employee for webshops. It sits on a shop's site, answers customers from the shop's own catalogue and policies, and says "I don't know" instead of inventing things.
+
+<figure class="exhibit"><img src="/work/moj-kolega/mojkolega-1.jpg" width="1440" height="900" alt="The Moj Kolega homepage, with the agent answering a catalogue question in the chat widget" loading="lazy"><figcaption>Moj Kolega on its own site.</figcaption></figure>
 
 That last promise is the whole product, so we test it constantly. Every agent has a pack of test conversations, and an AI judge grades each answer as pass, partial or fail. When the judge says fail, we go and fix the agent.
 
@@ -26,6 +28,8 @@ We fixed it with a deterministic rule rather than more prompting. Correct answer
 
 The judge graded that FAIL, with the reasoning: *"incorrectly states cash-on-delivery is available."*
 
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/the-judge-failed-croatian/negation-en-sm.webp" width="840" height="844"><img src="/blog/the-judge-failed-croatian/negation-en.webp" width="1632" height="664" alt="The agent wrote “Plaćanje pouzećem nije dostupno”. The small judge skipped the word “nije” and read it as “cash on delivery is available”, failing it 12 times out of 12" loading="lazy"></picture><figcaption><em>Nije</em> means “not”. Without it, a correct answer turns into a lie.</figcaption></figure>
+
 ## Make it reproducible before you believe it
 
 One odd verdict could be noise, so we captured that exact input: the question, the agent's answer, its tool calls and the expected behaviour. Then we re-judged it again and again.
@@ -40,6 +44,8 @@ Then an A/B on the same input:
 | gpt-4o-mini + one clause about negation | **pass 12/12** |
 | gpt-4o, original prompt | pass 12/12 |
 | gpt-4.1-mini, original prompt | pass 12/12 |
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/the-judge-failed-croatian/verdicts-en-sm.webp" width="840" height="664"><img src="/blog/the-judge-failed-croatian/verdicts-en.webp" width="1632" height="552" alt="Four rows of 12 verdicts on the correct answer: gpt-4o-mini with the original prompt passes 0 of 12; with the negation clause 12 of 12; gpt-4o and gpt-4.1-mini 12 of 12" loading="lazy"></picture><figcaption>One clause in the prompt did as much as a bigger model.</figcaption></figure>
 
 The small judge model was skimming the Croatian, catching "pouzećem … dostupno" and missing the *nije* ("not") in between. Bigger models read it fine, and the same answer in English passed.
 

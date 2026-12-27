@@ -4,12 +4,14 @@ description: How we translate a Croatian newsroom into ten languages every day -
 date: 2026-09-10
 tags: [Build Log, AI Translation]
 related: [lider-translations]
-image: /images/og/lider-translations.jpg
+image: /og/blog/lider-translations-pipeline.jpg
 ---
 
 [Lider](https://hr.lider.media) publishes Croatian business news. The brief was simple to say and awkward to build: make the *whole* newsroom readable in ten more languages. Not a curated selection. The full print-and-web archive, plus every new story, every day, each language on its own real news site.
 
 Today that's eleven live WordPress sites: the Croatian source plus English, German, French, Italian, Spanish, Russian, Turkish, Chinese, Japanese and Hungarian. Each translated site carries around 142,000 articles, about 1.4 million in total, and a daily job keeps them current.
+
+<figure class="exhibits"><img src="/work/lider-translations/lidertranslations-1.jpg" width="1440" height="900" alt="A translated article on en.lider.media, in English" loading="lazy"><img src="/work/lider-translations/lidertranslations-2.jpg" width="1440" height="900" alt="An article on fr.lider.media, in French" loading="lazy"><img src="/work/lider-translations/lidertranslations-3.jpg" width="1440" height="900" alt="An article on ru.lider.media, in Russian" loading="lazy"><img src="/work/lider-translations/lidertranslations-4.jpg" width="1440" height="900" alt="An article on zh.lider.media, in Chinese" loading="lazy"><figcaption>Four of the ten translated sites: English, French, Russian and Chinese.</figcaption></figure>
 
 Here's how it works, and where it went wrong.
 
@@ -23,6 +25,8 @@ So English does the heavy lifting in the middle:
 2. **English → the other nine**, from that clean English.
 
 One good pivot instead of ten brittle direct pairs. Better output on the rare pairs, and each article only ever pays for one translation out of Croatian.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/lider-translations-pipeline/pivot-en-sm.webp" width="840" height="808"><img src="/blog/lider-translations-pipeline/pivot-en.webp" width="1632" height="848" alt="Diagram: Croatian is translated once into English, and English fans out to German, French, Italian, Spanish, Russian, Turkish, Chinese, Japanese and Hungarian" loading="lazy"></picture><figcaption>One translation out of Croatian, then nine from clean English.</figcaption></figure>
 
 ## Cheap by design
 
@@ -68,6 +72,8 @@ The fix was dull and correct:
 - **Check before you pay.** Right before calling the model, look up whether that exact article already exists in the target language. If it does, skip it. The check costs a database query. The mistake costs a translation.
 - **Clean up with a dry run first.** A cleanup script that counts, shows what it would delete, keeps the newest copy, and only runs after typing `DELETE` to confirm.
 - **Count skips in the run summary**, so a regression shows up as a number instead of a surprise.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/lider-translations-pipeline/check-first-en-sm.webp" width="840" height="896"><img src="/blog/lider-translations-pipeline/check-first-en.webp" width="1632" height="508" alt="Flow diagram: the next article is checked against the target language; if it is already translated it is skipped and counted, otherwise it is translated and published" loading="lazy"></picture><figcaption>The question that was missing, asked before the expensive step.</figcaption></figure>
 
 The lesson isn't really about `NOT IN`. It's that the pipeline had a generator (the model) and a publisher (WordPress), and nothing in between whose job was to ask *"should this row exist?"*. Once that question had an owner, the problem stayed fixed.
 

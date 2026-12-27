@@ -103,7 +103,7 @@ export async function getPost(slug: string, lang: Locale = "en"): Promise<{ meta
   try {
     const post = await load(file, lang, src.langs);
     if (!post) return null;
-    const html = (await marked.parse(post.body, { gfm: true })).replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
+    const html = (await marked.parse(post.body, { gfm: true })).replace(/<pre>/g, '<pre tabindex="0">').replace(/<table>/g, '<div class="table-wrap" tabindex="0"><table>').replace(/<\/table>/g, "</table></div>");
     return { meta: post.meta, html };
   } catch {
     return null;

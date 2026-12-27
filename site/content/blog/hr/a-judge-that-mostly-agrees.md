@@ -4,10 +4,12 @@ description: Isprobali smo mali model kao suca za provjeru činjenica na MOJ KRA
 date: 2026-09-17
 tags: [Build Log, AI Evaluation]
 related: [mojkraj]
-image: /images/og/mojkraj.jpg
+image: /og/blog/a-judge-that-mostly-agrees.jpg
 ---
 
 [MOJ KRAJ.](/hr/mojkraj) hrvatski je informativni portal čije članke piše AI pod nadzorom ljudskih urednika. Prije objave svaki članak mora proći niz automatskih provjera. Najvažnija je utemeljenost (grounding): nalazi li se svaka tvrdnja iz članka doista u izvoru na koji se poziva?
+
+<figure class="exhibit"><img src="/work/mojkraj/hr-mojkraj-article.jpg" width="1440" height="900" alt="Članak na portalu MOJ KRAJ.: naslov, podnaslov, potpis i naslovna slika" loading="lazy"><figcaption>Članak na portalu MOJ KRAJ. Prije objave tvrdnje u članku uspoređuju se s izvorom na koji se poziva.</figcaption></figure>
 
 Ta je provjera skupa. Vrti se na 35B open-weight modelu na našem vlastitom GPU-u i traje od 88 do 530 sekundi po članku. Na istom je stroju, odmah pokraj, stajao 4B model: besposlen, s osam paralelnih slotova, a isti poziv odrađuje za otprilike 11 sekundi.
 
@@ -34,6 +36,8 @@ Mi smo mjerili nešto drugo: **koliko često zamjena suca promijeni odluku o tom
 | 20 kojima je 35B dao 71 ili više | +0 | 4 od 20 |
 | 20 koje je 35B **zadržao** (65–68) | **+24** | **15 od 20** |
 
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/a-judge-that-mostly-agrees/crossings-hr-sm.webp" width="840" height="1032"><img src="/blog/a-judge-that-mostly-agrees/crossings-hr.webp" width="1632" height="572" alt="Dvije skupine po 20 kvadrata. Laki slučajevi: 4 od 20 članaka prešla su granicu kad je sudac 4B. Granični slučajevi: 15 od 20 bilo bi objavljeno" loading="lazy"></picture><figcaption>Svaki je kvadrat jedan članak. Mali sudac najmanje smeta kod lakih slučajeva, a najviše štete radi kod graničnih.</figcaption></figure>
+
 U lakim se slučajevima 4B uglavnom slaže, pa bi dashboard s prosječnim slaganjem izgledao sasvim u redu.
 
 Ondje gdje presuda doista nešto odlučuje, objavio bi petnaest od dvadeset članaka koje je 35B zadržao. Neki su skočili sa 66 na 100.
@@ -59,6 +63,8 @@ Ista je analiza, samo jednu funkciju dalje, dala suprotan odgovor. Svaki članak
 | 35B, reasoning uključen | 57–103 s | **prazno u 2 od 3** |
 | 35B, reasoning isključen | 0,9–54 s | točno |
 | 4B, reasoning isključen | 0,3–0,6 s | isti odgovori |
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/a-judge-that-mostly-agrees/kicker-hr-sm.webp" width="840" height="668"><img src="/blog/a-judge-that-mostly-agrees/kicker-hr.webp" width="1632" height="580" alt="Raspon vremena po kickeru: 35B s reasoningom 57 do 103 sekunde i prazno u 2 od 3 slučaja; 35B bez reasoninga 0,9 do 54 sekunde; 4B bez reasoninga 0,3 do 0,6 sekundi uz iste odgovore" loading="lazy"></picture><figcaption>Isti mali model, na poslu koji ne traži prosudbu.</figcaption></figure>
 
 Kicker je zato preseljen na mali model, a budžet tokena smanjen s 2.048 na 256. Ako mali model nije konfiguriran, poziv ide velikome, pa je u najgorem slučaju sve kao prije.
 
