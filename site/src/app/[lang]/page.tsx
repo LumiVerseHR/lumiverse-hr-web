@@ -46,7 +46,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </div>
     </section>
     {/* A short tour: one teaser per area, each ending in a link to its own page. */}
-    <Flagships lang={lang} dict={dict} only={["moj-kolega", "bridj", "mojkraj"]} teaser />
+    <Flagships lang={lang} dict={dict} only={["mojkraj", "moj-kolega", "bridj"]} teaser />
     <Thesis lang={lang} dict={dict} />
     <Offers lang={lang} dict={dict} />
     <Notes lang={lang} dict={dict} />
