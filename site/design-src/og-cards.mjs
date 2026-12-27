@@ -37,7 +37,7 @@ const pages = [
   { name: "services", path: "/services", art: exhibit("moj-kolega") },
   { name: "pricing", path: "/pricing", art: exhibit("titlomat") },
   { name: "research", path: "/research", art: still("/work/air-laser/airlaser-wire.jpg", "contain") },
-  { name: "studio", path: "/studio", art: still("/blog/laser-cut-hero/exhibits.webp") },
+  { name: "studio", path: "/studio", art: still("/work/overserved/overserved-1.jpg") },
   { name: "contact", path: "/contact", art: exhibit("moj-kolega") },
   { name: "blog", path: "/blog", art: still("/blog/laser-cut-hero/cover.webp") },
   { name: "tech-lead", path: "/tech-lead", art: still("/og/bridj.jpg") },

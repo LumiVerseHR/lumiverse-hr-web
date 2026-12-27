@@ -32,6 +32,7 @@
     "exhibit": {
       "idea": "Ideja",
       "shipped": "Isporučeno",
+      "pick": "Odaberite eksponat",
       "alt": {
         "moj-kolega": "Laptop na okretnom postolju prikazuje Moj Kolegu, AI zaposlenika koji odgovara kupcu webshopa",
         "titlomat": "Monitor na okretnom postolju prikazuje naslovnicu Titlomata, automatske hrvatske titlove za YouTube",
@@ -237,8 +238,10 @@
     },
     "studio": {
       "label": "Studio",
-      "title": "Studio - AI produktni studio iz Zagreba | LumiVerse",
-      "description": "LumiVerse d.o.o. je AI produktni studio iz Zagreba koji vodi osnivač. Gradimo vlastite proizvode i ulazimo u timove da izgradimo njihove.",
+      "title": "Studio igara - zaigrajte Overserved besplatno | LumiVerse",
+      "heading": "Igre koje sami radimo",
+      "intro": "LumiVerse u svijetu igara. Overserved je već dostupan, besplatan je i igra se u pregledniku. Ovdje će mu se pridružiti i druge.",
+      "description": "Igre koje LumiVerse radi u Zagrebu. Overserved, satirični tower defense o vođenju AI tvrtke, igra se besplatno u pregledniku.",
       "company": "Podaci o tvrtki",
       "name": "Tvrtka",
       "address": "Adresa",

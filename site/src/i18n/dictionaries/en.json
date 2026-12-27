@@ -32,6 +32,7 @@
     "exhibit": {
       "idea": "Idea",
       "shipped": "Shipped",
+      "pick": "Choose an exhibit",
       "alt": {
         "moj-kolega": "A laptop on a turntable showing Moj Kolega, the AI employee answering a webshop customer",
         "titlomat": "A monitor on a turntable showing Titlomat's homepage: automatic Croatian subtitles for YouTube",
@@ -237,8 +238,10 @@
     },
     "studio": {
       "label": "Studio",
-      "title": "Studio - A Founder-Led AI Product Studio in Zagreb | LumiVerse",
-      "description": "LumiVerse d.o.o. is a founder-led AI product studio in Zagreb. We build our own products and embed with teams to build theirs.",
+      "title": "Game Studio - Play Overserved Free | LumiVerse",
+      "heading": "Games we make to be played",
+      "intro": "The game side of LumiVerse. Overserved is out now, free and in your browser. More games will join it here.",
+      "description": "Games made by LumiVerse in Zagreb. Overserved, a satirical tower defence about running an AI company, is free to play in your browser.",
       "company": "Company details",
       "name": "Company",
       "address": "Address",

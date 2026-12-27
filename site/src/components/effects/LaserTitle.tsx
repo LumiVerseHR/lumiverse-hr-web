@@ -10,7 +10,7 @@ import styles from "./LaserTitle.module.css";
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number };
 
-const PER_CHAR_MS = 46;
+const PER_CHAR_MS = 34;
 const MIN_MS = 700;
 const MAX_MS = 1800;
 const ERASE_PER_CHAR_MS = 32;
@@ -18,11 +18,12 @@ const ERASE_MIN_MS = 420;
 // The title changes this long after an exhibit settles, so the two lasers never fire at once.
 const SWAP_DELAY_MS = 900;
 
-type Pass = { erase?: boolean; onDone: () => void };
+// onWritten fires with the last letter; onDone once the beam and its sparks have died away.
+type Pass = { erase?: boolean; onWritten?: () => void; onDone: () => void };
 
 // One pass of the beam over `chars`: writing burns each letter in left to right; erasing
 // sweeps back right to left and burns each letter out.
-function run(chars: HTMLElement[], canvas: HTMLCanvasElement, { erase, onDone }: Pass) {
+function run(chars: HTMLElement[], canvas: HTMLCanvasElement, { erase, onWritten, onDone }: Pass) {
   const origin = document.querySelector<HTMLElement>("[data-laser-origin]");
   const ctx = canvas.getContext("2d");
   if (!chars.length || !ctx) {
@@ -52,6 +53,7 @@ function run(chars: HTMLElement[], canvas: HTMLCanvasElement, { erase, onDone }:
   let last = 0;
   let raf = 0;
   let fade = 1;
+  let told = false;
 
   const tick = (now: number) => {
     start ||= now;
@@ -63,6 +65,12 @@ function run(chars: HTMLElement[], canvas: HTMLCanvasElement, { erase, onDone }:
 
     const done = t >= total;
     if (done) fade = Math.max(0, fade - dt / 220);
+    if (done && !told) {
+      told = true;
+      // The dot is free for the next beam from here on.
+      origin?.removeAttribute("data-firing");
+      onWritten?.();
+    }
 
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     const o = origin?.getBoundingClientRect();
@@ -121,7 +129,6 @@ function run(chars: HTMLElement[], canvas: HTMLCanvasElement, { erase, onDone }:
 
     if (done && fade <= 0 && sparks.length === 0) {
       ctx.clearRect(0, 0, innerWidth, innerHeight);
-      origin?.removeAttribute("data-firing");
       window.removeEventListener("resize", resize);
       onDone();
       return;
@@ -170,7 +177,7 @@ export function LaserTitle({ text, variants }: { text: string; variants?: string
     let alive = true;
     // Wait for the face, or the letter boxes are measured in the fallback font.
     document.fonts.ready.then(() => {
-      if (alive) stopPass.current = run([...el.querySelectorAll<HTMLElement>("[data-c]")], cv, { onDone: written });
+      if (alive) stopPass.current = run([...el.querySelectorAll<HTMLElement>("[data-c]")], cv, { onWritten: written, onDone: () => {} });
     });
     return () => {
       alive = false;

@@ -1,0 +1,148 @@
+/* A game hangs like any other exhibit: black moulding, dark mat, warm bounce on the top edge. */
+.screen,
+.still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 14px solid #0a0a0b;
+  background: #111116;
+  outline: 1px solid rgb(255 255 255 / 0.07);
+  box-shadow: 0 34px 70px rgb(0 0 0 / 0.65), 0 -14px 40px -18px rgb(255 214 170 / 0.32);
+}
+
+.screen video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px clamp(40px, 6vw, 112px);
+  margin-top: clamp(32px, 3.5vw, 56px);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(40px, 5.2vw, 84px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.kind {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.summary {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--text-soft);
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 17px 32px;
+  background: var(--action);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease-out;
+}
+
+.cta:hover {
+  background: var(--coral-press);
+}
+
+.link {
+  padding: 4px 0;
+  text-underline-offset: 5px;
+  transition: color 160ms ease-out;
+}
+
+.link:hover {
+  color: var(--coral);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin: clamp(40px, 4.5vw, 72px) 0;
+  padding: 28px 0;
+  border: solid rgb(255 255 255 / 0.12);
+  border-width: 1px 0;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.facts dt {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.facts dd {
+  margin: 0 0 4px;
+  font-size: clamp(32px, 3.2vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 48px);
+}
+
+.still {
+  margin: 0;
+}
+
+.still img {
+  border-width: 12px;
+}
+
+.still figcaption {
+  margin-top: 16px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (max-width: 760px) {
+  .label,
+  .stills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screen,
+  .still img {
+    border-width: 8px;
+  }
+
+  .facts {
+    gap: 24px 16px;
+  }
+}
