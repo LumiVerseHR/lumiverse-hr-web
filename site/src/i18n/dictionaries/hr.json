@@ -32,15 +32,27 @@
     "scrollHint": "Skrolajte do radova",
     "exhibit": {
       "what": {
+        "mojkraj": "AI redakcija",
         "moj-kolega": "AI zaposlenik",
+        "bridj": "Uvidi o klijentima",
         "titlomat": "YouTube titlovi",
-        "bridj": "Uvidi o klijentima"
+        "tvrtko": "Podaci o tvrtkama",
+        "lider-translations": "Vijesti na 10 jezika",
+        "country-guides": "14 putnih vodiča",
+        "overserved": "Besplatna igra",
+        "barcoder": "Standardi QR i barkodova"
       },
       "pick": "Odaberite eksponat",
       "alt": {
+        "mojkraj": "Monitor na okretnom postolju prikazuje naslovnicu hrvatskog news portala MOJ KRAJ.",
         "moj-kolega": "Laptop na okretnom postolju prikazuje Moj Kolegu, AI zaposlenika koji odgovara kupcu webshopa",
+        "bridj": "Zakrivljeni ultraširoki monitor s tipkovnicom na okretnom postolju prikazuje nadzornu ploču Bridja s rizicima iz razgovora s kupcima",
         "titlomat": "Monitor na okretnom postolju prikazuje naslovnicu Titlomata, automatske hrvatske titlove za YouTube",
-        "bridj": "Zakrivljeni ultraširoki monitor s tipkovnicom na okretnom postolju prikazuje nadzornu ploču Bridja s rizicima iz razgovora s kupcima"
+        "tvrtko": "Laptop na okretnom postolju prikazuje Tvrtko.ai i pretragu hrvatske tvrtke",
+        "lider-translations": "Zakrivljeni ultraširoki monitor na okretnom postolju prikazuje prevedenu naslovnicu Lidera",
+        "country-guides": "Monitor na okretnom postolju prikazuje Croatian Guide, jedan od putnih vodiča Country Guides",
+        "overserved": "Zakrivljeni ultraširoki monitor na okretnom postolju prikazuje razinu igre Overserved",
+        "barcoder": "Laptop na okretnom postolju prikazuje Barcoderov katalog standarda za QR i barkodove"
       }
     }
   },
@@ -149,7 +161,6 @@
     "rights": "Sva prava pridržana.",
     "cookies": "Postavke kolačića",
     "pricing": "Cijene",
-    "blog": "Blog",
     "research": "Istraživanje"
   },
   "consent": {

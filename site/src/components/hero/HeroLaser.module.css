@@ -115,13 +115,13 @@
   color: var(--coral);
 }
 
-/* Three bars, one per exhibit; each button is taller than its bar so it is easy to hit. */
+/* One bar per exhibit; each button is taller than its bar so it is easy to hit. */
 .markers {
   display: flex;
 }
 
 .marker {
-  width: 36px;
+  width: clamp(28px, 8vw, 36px);
   height: 28px;
   padding: 12px 4px;
   border: 0;

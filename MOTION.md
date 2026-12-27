@@ -134,10 +134,11 @@ One dark room, one warm light, white card and basswood models, and coral for peo
    then "Taste." in the middle line. The lede in `#cacaca` ("AI product studio in Zagreb. Ambitious
    products, shipped and checked.") and one coral "Start a Project" button.
 3. On the plinth, a beam traces a device (laptop, monitor, curved workstation) in gold in 1.15s,
-   cuts it solid in 0.85s with a real product on its screen (Moj Kolega, Titlomat, Bridj), holds
+   cuts it solid in 0.85s with a real product on its screen (the nine homepage projects, MOJ KRAJ.
+   first), holds
    4.8s with a placard saying what it is, dissolves in 0.52s, and the next device begins. The screen plays a
    recording of the live product (Bridj: a slow push into a real screenshot). The placard links to
-   the case study, three bars switch devices, and hovering the controls holds the device on stage.
+   the case study, one bar per project switches between them, and hovering the controls holds the device on stage.
 4. Coral figures stand on the plinth for scale, grounded by soft shadows that fall toward the rim.
 
 The September 2026 launch video (kept outside the repo) is still the reference for **video

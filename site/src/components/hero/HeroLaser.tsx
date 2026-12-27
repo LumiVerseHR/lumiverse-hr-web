@@ -21,26 +21,49 @@ const T = { wire: 1150, cut: 850, hold: 4800, vanish: 520 };
 // The first device goes up faster, so a visitor sees a finished product within about 3 seconds.
 const FIRST = { wire: 700, cut: 550 };
 
-// Each product on the device it is used on: a webshop laptop, a creator's monitor, an analyst's desk.
+// The nine homepage projects, in the same order as the list below the hero. Three rendered devices
+// take turns, so the same one never comes up twice in a row.
 const PRODUCTS = [
+  { id: "mojkraj", name: "MOJ KRAJ.", device: "monitor" },
   { id: "moj-kolega", name: "Moj Kolega", device: "laptop" },
-  { id: "titlomat", name: "Titlomat", device: "monitor" },
   { id: "bridj", name: "Bridj", device: "workstation" },
+  { id: "titlomat", name: "Titlomat", device: "monitor" },
+  { id: "tvrtko", name: "Tvrtko.ai", device: "laptop" },
+  { id: "lider-translations", name: "Lider Translations", device: "workstation" },
+  { id: "country-guides", name: "Country Guides", device: "monitor" },
+  { id: "overserved", name: "Overserved", device: "workstation" },
+  { id: "barcoder", name: "Barcoder", device: "laptop" },
 ] as const satisfies readonly { id: string; name: string; device: Device }[];
+type ProductId = (typeof PRODUCTS)[number]["id"];
+const DEVICES: Device[] = ["monitor", "laptop", "workstation"];
+
+// The rendered device with the product's opening page on it; MOJ KRAJ. opens in the page's language.
+// New ones are made without Blender: design-src/solid-screens.mjs.
+const solidOf = (id: ProductId, lang: Locale) => (id === "mojkraj" ? `solid-mojkraj-${lang}` : `solid-${id}`);
 
 // What plays on each screen once it exists: a recording of the live product, or for Bridj a real
 // screenshot. The view starts on the whole page and pushes in on the part that matters.
 type Live = { src: Record<Locale, string>; from: View; to: View; start: number; push: number };
-const LIVE: Record<(typeof PRODUCTS)[number]["id"], Live> = {
+const both = (src: string) => ({ en: src, hr: src });
+const LIVE: Record<ProductId, Live> = {
+  mojkraj: { src: { en: "/hero/live/mojkraj-en.mp4", hr: "/hero/live/mojkraj-hr.mp4" }, from: [0, 0, 1024], to: [0, 20, 900], start: 700, push: 4200 },
   // A customer asks what it costs; the agent checks and answers.
   "moj-kolega": { src: { en: "/hero/live/moj-kolega-en.mp4", hr: "/hero/live/moj-kolega-hr.mp4" }, from: [0, 0, 1280], to: [700, 30, 580], start: 500, push: 1300 },
+  bridj: { src: both("/hero/live/bridj.webp"), from: [0, 0, 2560], to: [490, 100, 1930], start: 700, push: 4200 },
   // The same line, subtitled in Croatian and then in English.
-  titlomat: { src: { en: "/hero/live/titlomat.mp4", hr: "/hero/live/titlomat.mp4" }, from: [0, 0, 1280], to: [640, 270, 640], start: 500, push: 1300 },
-  bridj: { src: { en: "/hero/live/bridj.webp", hr: "/hero/live/bridj.webp" }, from: [0, 0, 2560], to: [490, 100, 1930], start: 700, push: 4200 },
+  titlomat: { src: both("/hero/live/titlomat.mp4"), from: [0, 0, 1280], to: [640, 270, 640], start: 500, push: 1300 },
+  // A company search, from the first letter to the results.
+  tvrtko: { src: both("/hero/live/tvrtko.mp4"), from: [0, 0, 1280], to: [0, 60, 820], start: 2500, push: 1600 },
+  // One front page in five of its languages.
+  "lider-translations": { src: both("/hero/live/lider-translations.mp4"), from: [0, 0, 1280], to: [0, 0, 1060], start: 700, push: 4200 },
+  "country-guides": { src: both("/hero/live/country-guides.mp4"), from: [0, 0, 1024], to: [50, 20, 920], start: 700, push: 4200 },
+  // A level being played.
+  overserved: { src: both("/hero/live/overserved.mp4"), from: [0, 0, 1280], to: [130, 50, 1000], start: 700, push: 4200 },
+  barcoder: { src: both("/hero/live/barcoder.mp4"), from: [0, 0, 1280], to: [250, 60, 850], start: 700, push: 4200 },
 };
 
 type Phase = "idle" | "wire" | "solid" | "hold" | "vanish";
-type Copy = { pick: string; what: Record<(typeof PRODUCTS)[number]["id"], string>; alt: Record<(typeof PRODUCTS)[number]["id"], string> };
+type Copy = { pick: string; what: Record<ProductId, string>; alt: Record<ProductId, string> };
 type Spark = { x: number; y: number; vx: number; vy: number; life: number };
 
 
@@ -369,7 +392,6 @@ export function HeroLaser({ lang, copy }: { lang: Locale; copy: Copy }) {
 
   const p = PRODUCTS[product];
   const showSolid = reduced || phase === "solid" || phase === "hold" || phase === "vanish";
-  // "Idea" while it exists only as lines; "Shipped" once the second cut has finished.
 
   return (
     <div className={styles.wrap}>
@@ -387,19 +409,19 @@ export function HeroLaser({ lang, copy }: { lang: Locale; copy: Copy }) {
             fetchPriority="high"
           />
           <div ref={wire} className={`${styles.layer} ${styles.wire}`}>
-            {PRODUCTS.map((item, i) => (
+            {DEVICES.map((device) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                key={item.device}
+                key={device}
                 className={styles.layer}
-                src={`/hero/wire-${item.device}.webp`}
-                srcSet={srcSet(`wire-${item.device}`)}
+                src={`/hero/wire-${device}.webp`}
+                srcSet={srcSet(`wire-${device}`)}
                 sizes={SIZES}
-                fetchPriority={i === 0 ? undefined : "low"}
+                fetchPriority={device === PRODUCTS[0].device ? undefined : "low"}
                 alt=""
                 width={FRAME.w}
                 height={FRAME.h}
-                data-active={i === product || undefined}
+                data-active={device === p.device || undefined}
               />
             ))}
           </div>
@@ -407,15 +429,16 @@ export function HeroLaser({ lang, copy }: { lang: Locale; copy: Copy }) {
           <div
             ref={solid}
             className={`${styles.layer} ${styles.solid}`}
-            style={{ "--sheen-mask": `url(/hero/solid-${p.id}.webp)` } as CSSProperties}
+            style={{ "--sheen-mask": `url(/hero/${solidOf(p.id, lang)}.webp)` } as CSSProperties}
           >
-            {PRODUCTS.map((item, i) => (
+            {/* Only the product on stage and the one after it, so a visit never fetches all nine up front. */}
+            {PRODUCTS.map((item, i) => (i === product || i === (product + 1) % PRODUCTS.length) && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={item.id}
                 className={styles.layer}
-                src={`/hero/solid-${item.id}.webp`}
-                srcSet={srcSet(`solid-${item.id}`)}
+                src={`/hero/${solidOf(item.id, lang)}.webp`}
+                srcSet={srcSet(solidOf(item.id, lang))}
                 sizes={SIZES}
                 fetchPriority={i === 0 ? undefined : "low"}
                 alt={i === product && showSolid ? copy.alt[item.id] : ""}

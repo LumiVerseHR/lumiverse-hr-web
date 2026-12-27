@@ -32,15 +32,27 @@
     "scrollHint": "Scroll to the work",
     "exhibit": {
       "what": {
+        "mojkraj": "AI newsroom",
         "moj-kolega": "AI employee",
+        "bridj": "Customer intelligence",
         "titlomat": "YouTube subtitles",
-        "bridj": "Customer intelligence"
+        "tvrtko": "Company data",
+        "lider-translations": "News in 10 languages",
+        "country-guides": "14 travel guides",
+        "overserved": "Free browser game",
+        "barcoder": "QR and barcode standards"
       },
       "pick": "Choose an exhibit",
       "alt": {
+        "mojkraj": "A monitor on a turntable showing MOJ KRAJ.'s front page, a Croatian news portal",
         "moj-kolega": "A laptop on a turntable showing Moj Kolega, the AI employee answering a webshop customer",
+        "bridj": "A curved ultrawide workstation on a turntable showing the Bridj dashboard, with emerging risks from customer conversations",
         "titlomat": "A monitor on a turntable showing Titlomat's homepage: automatic Croatian subtitles for YouTube",
-        "bridj": "A curved ultrawide workstation on a turntable showing the Bridj dashboard, with emerging risks from customer conversations"
+        "tvrtko": "A laptop on a turntable showing Tvrtko.ai, with a search for a Croatian company",
+        "lider-translations": "A curved ultrawide workstation on a turntable showing Lider's news front page in translation",
+        "country-guides": "A monitor on a turntable showing Croatian Guide, one of the Country Guides travel sites",
+        "overserved": "A curved ultrawide workstation on a turntable showing a level of the game Overserved",
+        "barcoder": "A laptop on a turntable showing Barcoder's catalogue of QR and barcode standards"
       }
     }
   },
@@ -149,7 +161,6 @@
     "rights": "All rights reserved.",
     "cookies": "Cookie preferences",
     "pricing": "Pricing",
-    "blog": "Blog",
     "research": "Research"
   },
   "consent": {
