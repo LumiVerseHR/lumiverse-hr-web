@@ -52,7 +52,7 @@ const LIVE: Record<ProductId, Live> = {
   bridj: { src: both("/hero/live/bridj.webp"), from: [0, 0, 2560], to: [490, 100, 1930], start: 700, push: 4200 },
   // The same line, subtitled in Croatian and then in English.
   titlomat: { src: both("/hero/live/titlomat.mp4"), from: [0, 0, 1280], to: [640, 270, 640], start: 500, push: 1300 },
-  // A company search, from the first letter to the results.
+  // A search for LumiVerse, from the first letter to the company's page.
   tvrtko: { src: both("/hero/live/tvrtko.mp4"), from: [0, 0, 1280], to: [0, 60, 820], start: 2500, push: 1600 },
   // One front page in five of its languages.
   "lider-translations": { src: both("/hero/live/lider-translations.mp4"), from: [0, 0, 1280], to: [0, 0, 1060], start: 700, push: 4200 },
