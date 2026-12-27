@@ -4,10 +4,12 @@ description: We tested a small model as MOJ KRAJ.'s fact-check judge. It was fas
 date: 2026-09-17
 tags: [Build Log, AI Evaluation]
 related: [mojkraj]
-image: /images/og/mojkraj.jpg
+image: /og/blog/a-judge-that-mostly-agrees.jpg
 ---
 
 [MOJ KRAJ.](/mojkraj) is a Croatian news portal written by AI under human editorial oversight. Before any article can publish, a set of automated checks has to pass. The most important one is grounding: does every claim in the article actually appear in the source it cites?
+
+<figure class="exhibit"><img src="/work/mojkraj/mojkraj-article.jpg" width="1440" height="900" alt="A MOJ KRAJ. article in the English mirror: headline, standfirst, byline and lead image" loading="lazy"><figcaption>An article on MOJ KRAJ. Before one like this can publish, its claims are checked against the source it cites.</figcaption></figure>
 
 That check is expensive. It runs on a 35B open-weight model on our own GPU and takes anywhere from 88 to 530 seconds an article. Sitting next to it on the same machine was a 4B model: idle, eight parallel slots, answering the same call in about 11 seconds.
 
@@ -34,6 +36,8 @@ We measured something else: **how often does swapping the judge change whether a
 | 20 the 35B scored 71 or higher | +0 | 4 of 20 |
 | 20 the 35B **held back** (65–68) | **+24** | **15 of 20** |
 
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/a-judge-that-mostly-agrees/crossings-en-sm.webp" width="840" height="1032"><img src="/blog/a-judge-that-mostly-agrees/crossings-en.webp" width="1632" height="572" alt="Two groups of 20 squares. Easy cases: 4 of 20 articles changed sides with the 4B as judge. Borderline cases: 15 of 20 would have published" loading="lazy"></picture><figcaption>Each square is one article. The small judge matters least where the cases are easy and does most harm where they are close.</figcaption></figure>
+
 On the easy cases the 4B mostly agrees, and a dashboard of average agreement would look fine.
 
 On the cases where the verdict actually decides something, it would have published fifteen of the twenty articles the 35B held back. Some jumped from 66 to 100.
@@ -59,6 +63,8 @@ The same investigation had the opposite answer one function over. Every MOJ KRAJ
 | 35B, reasoning on | 57–103 s | **empty 2 of 3** |
 | 35B, reasoning off | 0.9–54 s | correct |
 | 4B, reasoning off | 0.3–0.6 s | identical answers |
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/a-judge-that-mostly-agrees/kicker-en-sm.webp" width="840" height="668"><img src="/blog/a-judge-that-mostly-agrees/kicker-en.webp" width="1632" height="580" alt="Range chart of time per kicker: 35B with reasoning 57 to 103 seconds and empty 2 of 3 times; 35B without reasoning 0.9 to 54 seconds; 4B without reasoning 0.3 to 0.6 seconds with identical answers" loading="lazy"></picture><figcaption>The same small model, on work that needs no judgement.</figcaption></figure>
 
 So the kicker moved to the small model, with a token budget cut from 2,048 to 256. Leave the small model unconfigured and the call goes back to the big one, so the worst case is the old behaviour.
 

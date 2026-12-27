@@ -4,10 +4,12 @@ description: Naš AI sudac 12 puta zaredom srušio je točan odgovor. Agent je b
 date: 2026-09-03
 tags: [Agentic Engineering, AI Evaluation]
 related: [moj-kolega]
-image: /images/og/moj-kolega.jpg
+image: /og/blog/the-judge-failed-croatian.jpg
 ---
 
 [Moj Kolega](/hr/moj-kolega) naš je AI zaposlenik za webshopove. Nalazi se na stranici trgovine, kupcima odgovara na temelju njezina kataloga i uvjeta poslovanja te kaže „ne znam” umjesto da izmišlja.
+
+<figure class="exhibit"><img src="/work/moj-kolega/hr-mojkolega-1.jpg" width="1440" height="900" alt="Naslovnica Mog Kolege, agent odgovara na pitanje iz kataloga u chat widgetu" loading="lazy"><figcaption>Moj Kolega na vlastitoj stranici.</figcaption></figure>
 
 Upravo je to obećanje cijeli proizvod, pa ga neprestano testiramo. Svaki agent ima svoj skup testnih razgovora, a AI sudac svaki odgovor ocjenjuje kao pass, partial ili fail. Kad sudac kaže fail, popravljamo agenta.
 
@@ -25,6 +27,8 @@ Umjesto daljnjeg dorađivanja prompta, problem smo riješili determinističkim p
 
 Sudac je to ocijenio kao FAIL, uz obrazloženje: *"incorrectly states cash-on-delivery is available."* („pogrešno tvrdi da je plaćanje pouzećem dostupno”).
 
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/the-judge-failed-croatian/negation-hr-sm.webp" width="840" height="844"><img src="/blog/the-judge-failed-croatian/negation-hr.webp" width="1632" height="664" alt="Agent je napisao „Plaćanje pouzećem nije dostupno”. Mali je sudac preskočio riječ „nije” i pročitao da je dostupno te odgovor ocijenio kao fail 12 puta od 12" loading="lazy"></picture><figcaption>Bez riječi „nije” točan odgovor postaje laž.</figcaption></figure>
+
 ## Prvo reproducirajte, tek onda vjerujte
 
 Jedna neobična presuda može biti i šum, pa smo spremili upravo taj ulaz: pitanje, agentov odgovor, pozive alata i očekivano ponašanje. Zatim smo ga sucu davali na ocjenu iznova i iznova.
@@ -39,6 +43,8 @@ Slijedio je A/B test na istom ulazu:
 | gpt-4o-mini + jedna rečenica o negaciji | **pass 12/12** |
 | gpt-4o, originalni prompt | pass 12/12 |
 | gpt-4.1-mini, originalni prompt | pass 12/12 |
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/the-judge-failed-croatian/verdicts-hr-sm.webp" width="840" height="664"><img src="/blog/the-judge-failed-croatian/verdicts-hr.webp" width="1632" height="552" alt="Četiri retka po 12 presuda o točnom odgovoru: gpt-4o-mini s originalnim promptom 0 od 12; s rečenicom o negaciji 12 od 12; gpt-4o i gpt-4.1-mini 12 od 12" loading="lazy"></picture><figcaption>Jedna rečenica u promptu učinila je koliko i veći model.</figcaption></figure>
 
 Mali model u ulozi suca hrvatski je tekst samo preletio: uhvatio je „pouzećem … dostupno” i previdio *nije* između. Veći modeli nisu imali problema, a isti je odgovor na engleskom prolazio.
 

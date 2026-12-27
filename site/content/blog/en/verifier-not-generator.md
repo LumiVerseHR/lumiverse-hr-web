@@ -4,12 +4,14 @@ description: Generation got cheap. What makes AI output worth shipping is whatev
 date: 2026-09-24
 tags: [Agentic Engineering, AI Quality]
 related: [air-laser, overserved]
-image: /images/og/air-laser.jpg
+image: /og/blog/verifier-not-generator.jpg
 ---
 
 Every model can write the code, the article, the level, the simulation deck. That part is a commodity now, and it gets cheaper every quarter.
 
 So when someone asks what we actually bring to an AI project, the honest answer is rarely "a better prompt". It's the thing that sits *after* the model and decides whether its output is allowed to ship. The generator is the part everyone can buy. The verifier is the part you have to build.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/verifier-not-generator/gate-en-sm.webp" width="840" height="808"><img src="/blog/verifier-not-generator/gate-en.webp" width="1632" height="468" alt="Diagram: the generator’s output goes to the verifier; what passes ships to real users, what fails goes back or is dropped" loading="lazy"></picture><figcaption>Anyone can buy the first box. The work is in the second.</figcaption></figure>
 
 I didn't start with that as a thesis. It's what kept turning up when I looked back at our own projects and asked where the hard work had actually gone.
 
@@ -21,11 +23,15 @@ I didn't start with that as a thesis. It's what kept turning up when I looked ba
 
 So we built a bot that plays the game properly: it places towers by coverage, weights the tiles near the exit, banks currency, buys upgrades. Once it could play well, the hand-tuned difficulty knobs became noise. Each wave now grows until the bot barely survives it. All 140 levels are tuned by something that played them, not by a designer guessing.
 
+<figure class="exhibit"><img src="/work/overserved/overserved-1.jpg" width="1440" height="900" alt="Overserved gameplay: an isometric level with towers along the path from Sign-Up to Exit" loading="lazy"><figcaption>One of the 140 levels the bot plays before a person does.</figcaption></figure>
+
 ### The Aimito: a model that reads the shirt back
 
 [The Aimito](/aimito) generates its own catalogue of comic-book apparel. Image models are great at producing designs and terrible at noticing that the text on a design is misspelled or the background removal left a halo.
 
 A multimodal model on local hardware reviews every design at publish time. It reads the text back, catches botched cut-outs and flags anything that isn't print-worthy. No cloud call and no per-image cost, so it can run on everything, every time.
+
+<figure class="exhibit"><img src="/work/aimito/aimito-designs.jpg" width="1280" height="800" alt="A grid of Aimito designs: badges, error dialogs, mascots and nutrition-facts labels" loading="lazy"><figcaption>The Aimito’s catalogue. Most designs carry text, so the text has to be read back.</figcaption></figure>
 
 ### Rentalica: parity before progress
 
@@ -38,6 +44,8 @@ Before anything new was allowed, the rebuild had to be provably identical to the
 [Air-laser](/air-laser) is a 49-page physics design study, computed by an agent loop driving about a dozen open-source simulators. A planner proposes, a coder writes the input deck, a runner executes, an analyst plots. Then a critic checks units, convergence and physical plausibility against the published literature before anything is trusted.
 
 At one point a simulation reproduced a real air-spark's light curve beautifully. It was exactly the figure you build a section around, and it was wrong. The solver wasn't conserving energy. Rebuilt properly, a spurious amplification factor collapsed from 1407× to 1.4×, and the agreement collapsed with it. We withdrew the result and published it as what it was.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/verifier-not-generator/retraction-en-sm.webp" width="840" height="416"><img src="/blog/verifier-not-generator/retraction-en.webp" width="1632" height="408" alt="Two bars: an amplification of 1407× with the broken solver, 1.4× once rebuilt with energy conserved" loading="lazy"></picture><figcaption>At this scale the second bar should be thinner than a pixel. We drew it wider so you can see it.</figcaption></figure>
 
 > A simulation campaign that never retracts anything isn't careful. It's unfalsifiable.
 
