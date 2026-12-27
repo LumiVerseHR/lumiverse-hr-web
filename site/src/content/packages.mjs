@@ -16,7 +16,7 @@
 //   price.fixed     true when `from` (and `then`) are the price, not a floor (e.g. €1,900 per day)
 //
 // `pack` (optional) makes a service a package: one defined deliverable at one
-// price, listed on /packages with its own page and ordered through the brief.
+// price, listed first on /pricing with its own page and ordered through the brief.
 //   pack.delivery   {en, hr} how long it takes
 //   pack.work       previous work that shows it, from `work` below: the page plays
 //                   each one, and the card shows the first wide one's poster
@@ -30,7 +30,7 @@
 // it has to be something that page already states.
 
 // Last change to any price or package: the sitemap's <lastmod> for /pricing.
-export const updated = "2026-10-12";
+export const updated = "2026-12-27";
 
 // Every euro amount a package quotes, for the checks.
 export const amountsOf = (price) => [price.from, price.then, price.fullTime].filter(Boolean);
@@ -611,7 +611,7 @@ export const packages = [
     price: { from: 4900, per: "once" },
     pack: {
       delivery: { en: "3 weeks", hr: "3 tjedna" },
-      work: [work.hero, work.overservedSite, work.launchReel],
+      work: [work.overservedSite, work.hero, work.launchReel],
       proofHref: "/"
     },
     en: {
@@ -654,8 +654,11 @@ export function inGroup(group) {
   return group === "system" ? members.sort((a, b) => a.price.from - b.price.from) : members;
 }
 
-// Everything orderable as a package, cheapest first.
+// Everything with its own package page, cheapest first.
 export const packaged = packages.filter((pkg) => pkg.pack).sort((a, b) => a.price.from - b.price.from);
+
+// The fixed-price cards that open the pricing page; the prototype is listed with the engagements.
+export const fixedPackages = packaged.filter((pkg) => pkg.group === "package");
 
 // Ready-made products: linked from the pricing page, priced on their own sites.
 export const products = [

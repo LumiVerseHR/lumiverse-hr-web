@@ -29,12 +29,11 @@ export function Header({
     [
       ["/work", dict.nav.work],
       ["/services", dict.nav.services],
-      ["/packages", dict.nav.packages],
       ["/pricing", dict.nav.pricing],
       ["/research", dict.nav.research],
       ["/studio", dict.nav.studio],
     ] as const
-  ).map(([to, label]) => ({ href: localePath(lang, to), label, current: path === to || path.startsWith(`${to}/`) }));
+  ).map(([to, label]) => ({ href: localePath(lang, to), label, current: path === to || path.startsWith(`${to}/`) || (to === "/pricing" && path.startsWith("/packages/")) }));
   const cta = { href: localePath(lang, "/contact"), label: dict.nav.cta };
 
   return (

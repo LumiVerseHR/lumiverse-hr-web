@@ -6,7 +6,7 @@ import { PickPackage } from "./PickPackage";
 import styles from "./Pricing.module.css";
 
 type Copy = { name: string; summary: string; includes: string[]; proof?: string; cta: string; tag?: string; priceNote?: string };
-export type Pkg = { id: string; group: string; price: Record<string, unknown>; proof?: string; en: Copy; hr: Copy };
+export type Pkg = { id: string; group: string; price: Record<string, unknown>; proof?: string; pack?: object; en: Copy; hr: Copy };
 
 // One package as a black placard: name, the floor price, what's included, and the proof it rests on.
 export function PriceCard({ pkg, lang }: { pkg: Pkg; lang: Locale }) {
@@ -14,7 +14,9 @@ export function PriceCard({ pkg, lang }: { pkg: Pkg; lang: Locale }) {
   const p = priceParts(pkg.price, lang) as { lead: string; amount: string; unit: string; then: string };
   return (
     <article className={styles.card} id={pkg.id}>
-      <h3 className={styles.name}>{c.name}</h3>
+      <h3 className={styles.name}>
+        {pkg.pack ? <a href={localePath(lang, `/packages/${pkg.id}`)} className={styles.nameLink}>{c.name}</a> : c.name}
+      </h3>
       {c.tag && <p className={styles.tag}>{c.tag}</p>}
       <p className={styles.summary}>{c.summary}</p>
       <p className={styles.price}>

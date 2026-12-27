@@ -11,14 +11,14 @@ export const routes = {
 
 export const t = {
   en: {
-    title: `Pricing - AI Builds and Systems From ${from("ai-prototype", "en")} | LumiVerse`,
+    title: `Pricing - Packages From ${from("web-to-video", "en")}, AI Builds and Systems | LumiVerse`,
     description:
-      `Starting prices up front: an AI prototype for ${from("ai-prototype", "en")}, custom AI product builds from ` +
-      `${from("custom-ai-build", "en")} a month, and packaged systems like an AI newsroom. No hourly billing.`,
+      `Fixed-price packages from ${from("web-to-video", "en")}, an AI prototype for ${from("ai-prototype", "en")}, and custom AI builds from ` +
+      `${from("custom-ai-build", "en")} a month. Prices up front, no hourly billing.`,
     label: "Pricing",
     heading: ["Ballpark", "numbers", "before we talk"],
     intro:
-      "Every engagement starts from a real floor. The final price depends on scope, and you get it fixed in writing before any work starts. Prices in EUR, excluding VAT.",
+      "Order a package at a fixed price, or see where bigger work starts. That final price depends on scope, and you get it in writing before any work starts. Prices in EUR, excluding VAT.",
     heroCta: "Tell us what you need",
     heroSecondary: "See our work",
     workRoute: "/work",
@@ -50,7 +50,7 @@ export const t = {
       items: [
         [
           "Why do you show prices as “from”?",
-          "Each price is where that kind of work starts, so you know the floor before we talk. The final number depends on scope and what's at stake, and you get it in writing, fixed, before we start."
+          "Packages have fixed prices. A “from” price is where bigger work starts, so you know the floor before we talk. The final number depends on scope and what's at stake, and you get it in writing, fixed, before we start."
         ],
         [
           "Do you bill hourly?",
@@ -92,14 +92,14 @@ export const t = {
     }
   },
   hr: {
-    title: `Cijene - AI razvoj i sustavi od ${from("ai-prototype", "hr")} | LumiVerse`,
+    title: `Cijene - Paketi od ${from("web-to-video", "hr")}, AI razvoj i sustavi | LumiVerse`,
     description:
-      `Cijene unaprijed: AI prototip za ${from("ai-prototype", "hr")}, razvoj AI proizvoda od ` +
-      `${from("custom-ai-build", "hr")} mjesečno i gotovi sustavi poput AI redakcije. Bez naplate po satu.`,
+      `Paketi po fiksnoj cijeni od ${from("web-to-video", "hr")}, AI prototip za ${from("ai-prototype", "hr")} i razvoj AI proizvoda od ` +
+      `${from("custom-ai-build", "hr")} mjesečno. Cijene unaprijed, bez naplate po satu.`,
     label: "Cijene",
     heading: ["Okvirne", "cijene", "prije razgovora"],
     intro:
-      "Svaki angažman ima stvarnu početnu cijenu. Konačna ovisi o opsegu, a dobivate je fiksnu i u pisanom obliku prije početka rada. Cijene su u eurima, bez PDV-a.",
+      "Naručite paket po fiksnoj cijeni ili pogledajte od kojeg iznosa kreće veći posao. Tada konačna cijena ovisi o opsegu, a dobivate je u pisanom obliku prije početka rada. Cijene su u eurima, bez PDV-a.",
     heroCta: "Recite nam što trebate",
     heroSecondary: "Pogledajte reference",
     workRoute: "/hr/work",
@@ -131,7 +131,7 @@ export const t = {
       items: [
         [
           "Zašto su cijene navedene kao „od“?",
-          "Svaka cijena je mjesto gdje takav posao počinje, pa znate donju granicu prije razgovora. Konačni iznos ovisi o opsegu i o tome što je na kocki, a dobivate ga fiksnog i u pisanom obliku prije početka."
+          "Paketi imaju fiksnu cijenu. Cijena „od“ pokazuje gdje veći posao počinje, pa znate donju granicu prije razgovora. Konačni iznos ovisi o opsegu i o tome što je na kocki, a dobivate ga fiksnog i u pisanom obliku prije početka."
         ],
         [
           "Naplaćujete li po satu?",
@@ -230,19 +230,13 @@ export const form = {
 
 export const contactEmail = "tihomir.jauk@lumiverse.hr";
 
-// The packages index and each package's own page. Package copy and prices live in packages.mjs.
+// The packages on the pricing page and each package's own page. Package copy and prices live in packages.mjs.
 export const packagesCopy = {
   en: {
-    title: `Packages - Fixed-Price AI and Web Services From ${from("web-to-video", "en")} | LumiVerse`,
-    description:
-      "Fixed scope, fixed price, ordered in one message: a TikTok video of your web page, an AI prototype, a website, a 3D hero and more. EUR, excl. VAT.",
-    label: "Packages",
     heading: "One thing, one price",
     intro:
-      "Each package is a defined deliverable we've already built for ourselves or a client. The scope and the price are on the card. Order it, and you get a confirmation and an invoice within 24 hours. Prices in EUR, excluding VAT.",
-    custom: "Need something bigger or less defined?",
-    customLink: "See ballpark pricing for custom work",
-    details: "What's included",
+      "Each package is a defined deliverable we've already built for ourselves or a client. The scope and the price are fixed. Order it, and you get a confirmation and an invoice within 24 hours.",
+    vatNote: "Prices in EUR, excluding VAT.",
     order: "Order",
     more: "Details",
     delivery: "Delivery",
@@ -253,25 +247,18 @@ export const packagesCopy = {
     work: "Previous work",
     how: "How ordering works",
     steps: [
-      ["Send the brief", "Pick the package and send what's listed above. Two minutes."],
+      ["Send the brief", "Pick the package and send what its page asks for. Two minutes."],
       ["Get it confirmed", "Within 24 hours we confirm the scope and the date, and send the invoice."],
       ["Receive it", "Delivered in the time on the card, with the revisions it includes."]
     ],
     all: "All packages",
-    teaserTitle: "Or order one defined thing",
     teaserLink: "See all packages"
   },
   hr: {
-    title: `Paketi - AI i web usluge po fiksnoj cijeni od ${from("web-to-video", "hr")} | LumiVerse`,
-    description:
-      "Fiksni opseg, fiksna cijena, narudžba u jednoj poruci: TikTok video od Vaše stranice, AI prototip, web stranica, 3D hero i više. U eurima, bez PDV-a.",
-    label: "Paketi",
     heading: "Jedna stvar, jedna cijena",
     intro:
-      "Svaki paket je definirana isporuka koju smo već izradili za sebe ili za klijenta. Opseg i cijena pišu na kartici. Naručite ga i u roku od 24 sata dobivate potvrdu i račun. Cijene su u eurima, bez PDV-a.",
-    custom: "Trebate nešto veće ili manje određeno?",
-    customLink: "Pogledajte okvirne cijene za rad po mjeri",
-    details: "Što je uključeno",
+      "Svaki paket je definirana isporuka koju smo već izradili za sebe ili za klijenta. Opseg i cijena su fiksni. Naručite ga i u roku od 24 sata dobivate potvrdu i račun.",
+    vatNote: "Cijene su u eurima, bez PDV-a.",
     order: "Naručite",
     more: "Detalji",
     delivery: "Isporuka",
@@ -282,12 +269,11 @@ export const packagesCopy = {
     work: "Dosadašnji rad",
     how: "Kako funkcionira narudžba",
     steps: [
-      ["Pošaljite upit", "Odaberite paket i pošaljite ono što je navedeno gore. Dvije minute."],
+      ["Pošaljite upit", "Odaberite paket i pošaljite ono što piše na njegovoj stranici. Dvije minute."],
       ["Dobijte potvrdu", "U roku od 24 sata potvrđujemo opseg i termin te šaljemo račun."],
       ["Primite isporuku", "Isporučeno u roku s kartice, s uključenim izmjenama."]
     ],
     all: "Svi paketi",
-    teaserTitle: "Ili naručite jednu određenu stvar",
     teaserLink: "Pogledajte sve pakete"
   }
 };

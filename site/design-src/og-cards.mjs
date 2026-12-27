@@ -35,7 +35,6 @@ const pages = [
   { name: "home", path: "/", art: exhibit("bridj") },
   { name: "work", path: "/work", art: { grid: ["/og/moj-kolega.jpg", "/og/overserved.jpg", "/og/lider-translations.jpg", "/og/titlomat.jpg"] } },
   { name: "services", path: "/services", art: exhibit("moj-kolega") },
-  { name: "packages", path: "/packages", art: { grid: ["/packages/evidence/hero.webp", "/packages/evidence/overserved-play.webp", "/packages/evidence/mojkolega-chat.webp", "/packages/evidence/titlomat.webp"] } },
   { name: "pricing", path: "/pricing", art: exhibit("titlomat") },
   { name: "research", path: "/research", art: still("/work/air-laser/airlaser-wire.jpg", "contain") },
   { name: "studio", path: "/studio", art: still("/blog/laser-cut-hero/exhibits.webp") },

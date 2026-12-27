@@ -215,6 +215,12 @@
   transform: scale(1.03);
 }
 
+.howTitle {
+  margin: clamp(48px, 5vw, 80px) 0 24px;
+  font-size: clamp(22px, 1.9vw, 28px);
+  letter-spacing: -0.02em;
+}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -287,5 +293,12 @@
   .panel {
     position: static;
     order: -1;
+  }
+}
+
+/* On a phone the cards stay short; the package page has the full list. */
+@media (max-width: 640px) {
+  .card ul {
+    display: none;
   }
 }

@@ -5,8 +5,9 @@ import { Icon } from "@/components/icons/Icon";
 import { PriceCard, type Pkg } from "@/components/pricing/PriceCard";
 import styles from "@/components/pricing/Pricing.module.css";
 import { Contact } from "@/components/sections/Contact";
-import { PackagesTeaser } from "@/components/packages/PackagesTeaser";
-import { inGroup, packages, priceLine, products } from "@/content/packages.mjs";
+import { PackageCard, type Packaged } from "@/components/packages/PackageCard";
+import packageStyles from "@/components/packages/Packages.module.css";
+import { fixedPackages, inGroup, packages, priceLine, products } from "@/content/packages.mjs";
 import { packagesCopy, t } from "@/content/pricing-i18n.mjs";
 import { PickPackage } from "@/components/pricing/PickPackage";
 import { hasLocale, localePath, type Locale } from "@/i18n/config";
@@ -57,9 +58,9 @@ function jsonLd(lang: Locale, s: Copy) {
       name: s.title.replace(" | LumiVerse", ""),
       url: route,
       provider: { "@type": "Organization", name: "LumiVerse d.o.o.", url: SITE },
-      itemListElement: (packages as (Pkg & { price: Price })[]).filter((pkg) => pkg.group !== "package").map((pkg) => ({
+      itemListElement: (packages as (Pkg & { price: Price; pack?: object })[]).map((pkg) => ({
         "@type": "Offer",
-        url: `${route}#${pkg.group === "system" ? "systems" : pkg.id}`,
+        url: pkg.pack ? `${SITE}${localePath(lang, `/packages/${pkg.id}`)}` : `${route}#${pkg.group === "system" ? "systems" : pkg.id}`,
         priceCurrency: "EUR",
         priceSpecification: priceSpecification(pkg.price),
         itemOffered: { "@type": "Service", name: pkg[lang].name, description: pkg[lang].summary },
@@ -92,7 +93,8 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
     },
     lang,
   );
-  const jump = [...groups.map((g) => ({ id: g.id, label: g.copy.heading })), { id: "systems", label: s.systems.heading }, { id: "packages", label: packagesCopy[lang].teaserTitle }];
+  const c = packagesCopy[lang];
+  const jump = [{ id: "packages", label: c.heading }, ...groups.map((g) => ({ id: g.id, label: g.copy.heading })), { id: "systems", label: s.systems.heading }];
 
   return (
     <>
@@ -121,6 +123,28 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* Fixed-price packages first, cheapest first; the AI prototype sits with the engagements it leads into. */}
+        <section id="packages" className={styles.group} aria-labelledby="packages-title">
+          <header className={styles.groupHead}>
+            <h2 id="packages-title">{c.heading}</h2>
+            <p>{c.intro}</p>
+          </header>
+          <div className={styles.grid}>
+            {(fixedPackages as Packaged[]).map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} lang={lang} labels={c} />
+            ))}
+          </div>
+          <h3 className={packageStyles.howTitle}>{c.how}</h3>
+          <ol className={packageStyles.steps}>
+            {c.steps.map(([title, body]) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {groups.map((g) => (
@@ -156,8 +180,6 @@ export default async function PricingPage({ params }: PageProps<"/[lang]/pricing
             <Icon name="arrow-right" size={16} />
           </PickPackage>
         </section>
-
-        <PackagesTeaser lang={lang} ids={["web-to-video", "animated-hero", "business-website"]} pricingPage />
 
         <section id="products" className={styles.group} aria-labelledby="products-title">
           <header className={styles.groupHead}>

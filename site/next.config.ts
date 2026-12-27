@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Retired case study (Rentalica, shut down 2026-12-02): old links land on Work.
+      // Packages open the pricing page; each keeps its own page under /packages.
+      { source: "/packages", destination: "/pricing", permanent: true },
+      { source: "/hr/packages", destination: "/hr/pricing", permanent: true },
       { source: "/rentalica", destination: "/work", permanent: true },
       { source: "/hr/rentalica", destination: "/hr/work", permanent: true },
       // One canonical URL per English page: /en/x lives at /x.

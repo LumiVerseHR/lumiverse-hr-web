@@ -12,8 +12,7 @@
     "cta": "Pokrenite projekt",
     "menu": "Izbornik",
     "close": "Zatvori",
-    "pricing": "Cijene",
-    "packages": "Paketi"
+    "pricing": "Cijene"
   },
   "hero": {
     "titleLines": [
@@ -142,8 +141,7 @@
     "cookies": "Postavke kolačića",
     "pricing": "Cijene",
     "blog": "Blog",
-    "research": "Istraživanje",
-    "packages": "Paketi"
+    "research": "Istraživanje"
   },
   "consent": {
     "text": "Koristimo analitičke kolačiće da vidimo što funkcionira.",
