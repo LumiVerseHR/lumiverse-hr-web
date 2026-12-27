@@ -8,6 +8,7 @@
     "services": "Usluge",
     "research": "Istraživanje",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Kontakt",
     "cta": "Pokrenite projekt",
     "menu": "Izbornik",
@@ -30,8 +31,11 @@
     "secondary": "Pogledajte reference",
     "scrollHint": "Skrolajte do radova",
     "exhibit": {
-      "idea": "Ideja",
-      "shipped": "Isporučeno",
+      "what": {
+        "moj-kolega": "AI zaposlenik",
+        "titlomat": "YouTube titlovi",
+        "bridj": "Uvidi o klijentima"
+      },
       "pick": "Odaberite eksponat",
       "alt": {
         "moj-kolega": "Laptop na okretnom postolju prikazuje Moj Kolegu, AI zaposlenika koji odgovara kupcu webshopa",
@@ -43,8 +47,8 @@
   "flagships": {
     "title": "Ljudi koji mogu više.",
     "lede": "Naši proizvodi, rad za klijente, istraživanja i eksperimenti. Svaki s brojem koji to dokazuje.",
-    "teaserTitle": "Tri proizvoda koja danas možete otvoriti",
-    "teaserLede": "Naš AI zaposlenik za webshopove, britanska platforma čiji razvoj vodimo i redakcija koju vodimo pred očima javnosti.",
+    "teaserTitle": "Devet projekata koje danas možete otvoriti",
+    "teaserLede": "Naši proizvodi, rad za klijente i jedna igra. Svi su dostupni na internetu, a iza svakog stoji referenca.",
     "open": "Otvorite referencu",
     "all": "Svi radovi"
   },
@@ -140,6 +144,7 @@
     "tagline": "AI proizvodi i provjere zbog kojih ih je sigurno pustiti u rad.",
     "work": "Radovi",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Kontakt",
     "rights": "Sva prava pridržana.",
     "cookies": "Postavke kolačića",

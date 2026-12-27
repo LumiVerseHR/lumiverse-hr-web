@@ -40,7 +40,7 @@ const LIVE: Record<(typeof PRODUCTS)[number]["id"], Live> = {
 };
 
 type Phase = "idle" | "wire" | "solid" | "hold" | "vanish";
-type Copy = { idea: string; shipped: string; pick: string; alt: Record<(typeof PRODUCTS)[number]["id"], string> };
+type Copy = { pick: string; what: Record<(typeof PRODUCTS)[number]["id"], string>; alt: Record<(typeof PRODUCTS)[number]["id"], string> };
 type Spark = { x: number; y: number; vx: number; vy: number; life: number };
 
 
@@ -370,7 +370,6 @@ export function HeroLaser({ lang, copy }: { lang: Locale; copy: Copy }) {
   const p = PRODUCTS[product];
   const showSolid = reduced || phase === "solid" || phase === "hold" || phase === "vanish";
   // "Idea" while it exists only as lines; "Shipped" once the second cut has finished.
-  const label = reduced || phase === "hold" || phase === "vanish" ? copy.shipped : copy.idea;
 
   return (
     <div className={styles.wrap}>
@@ -438,7 +437,7 @@ export function HeroLaser({ lang, copy }: { lang: Locale; copy: Copy }) {
         >
           <a className={styles.placard} href={localePath(lang, `/${p.id}`)}>
             <span className={styles.placardName}>{p.name}</span>
-            <span className={styles.placardStage}>{label}</span>
+            <span className={styles.placardWhat}>{copy.what[p.id]}</span>
           </a>
           <span className={styles.markers} role="group" aria-label={copy.pick}>
             {PRODUCTS.map((item, i) => (

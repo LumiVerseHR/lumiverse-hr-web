@@ -8,6 +8,7 @@
     "services": "Services",
     "research": "Research",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Contact",
     "cta": "Start a Project",
     "menu": "Menu",
@@ -30,8 +31,11 @@
     "secondary": "Explore the work",
     "scrollHint": "Scroll to the work",
     "exhibit": {
-      "idea": "Idea",
-      "shipped": "Shipped",
+      "what": {
+        "moj-kolega": "AI employee",
+        "titlomat": "YouTube subtitles",
+        "bridj": "Customer intelligence"
+      },
       "pick": "Choose an exhibit",
       "alt": {
         "moj-kolega": "A laptop on a turntable showing Moj Kolega, the AI employee answering a webshop customer",
@@ -43,8 +47,8 @@
   "flagships": {
     "title": "Humans, Amplified.",
     "lede": "Our own products, work for clients, research and experiments. Each one with the number that proves it.",
-    "teaserTitle": "Three products you can open today",
-    "teaserLede": "Our AI employee for webshops, a UK platform we lead the engineering for, and a newsroom we run in public.",
+    "teaserTitle": "Nine projects you can open today",
+    "teaserLede": "Our own products, client work and a game. All live, and each with a case study behind it.",
     "open": "Open the case study",
     "all": "All work"
   },
@@ -140,6 +144,7 @@
     "tagline": "AI products, and the checks that make them safe to ship.",
     "work": "Work",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Contact",
     "rights": "All rights reserved.",
     "cookies": "Cookie preferences",

@@ -183,3 +183,43 @@ export const workIndex: WorkItem[] = [
     fact: { en: "Built by one fan with no code background, in two weeks", hr: "Izradila jedna obožavateljica bez programiranja, u dva tjedna" },
   },
 ];
+
+// Six more on the homepage, under the three large exhibits: a picture, a name and one line.
+export const alsoOnHome: { slug: string; name: string; image: string | Text; line: Text }[] = [
+  {
+    slug: "titlomat",
+    name: "Titlomat",
+    image: { en: "/work/en-titlomat-1.jpg", hr: "/work/titlomat-1.jpg" },
+    line: { en: "Croatian and English subtitles for YouTube, automatically", hr: "Hrvatski i engleski titlovi za YouTube, automatski" },
+  },
+  {
+    slug: "tvrtko",
+    name: "Tvrtko.ai",
+    image: "/work/tvrtko-card.jpg",
+    line: { en: "Data on Croatian companies, updated daily", hr: "Podaci o hrvatskim tvrtkama, ažurirani svaki dan" },
+  },
+  {
+    slug: "lider-translations",
+    name: "Lider Translations",
+    image: "/work/lider-translations/lidertranslations-4.jpg",
+    line: { en: "One business newsroom, published in 10 languages", hr: "Jedna poslovna redakcija, objavljena na 10 jezika" },
+  },
+  {
+    slug: "country-guides",
+    name: "Country Guides",
+    image: "/work/countryguides-1.jpg",
+    line: { en: "14 travel guides on one codebase", hr: "14 putnih vodiča na jednoj bazi koda" },
+  },
+  {
+    slug: "overserved",
+    name: "Overserved",
+    image: "/work/overserved-card.jpg",
+    line: { en: "A free browser game with 140 levels", hr: "Besplatna igra u pregledniku sa 140 razina" },
+  },
+  {
+    slug: "barcoder",
+    name: "Barcoder",
+    image: "/work/barcoder-landing.jpg",
+    line: { en: "The world’s QR and barcode standards, in one reference", hr: "Svjetski standardi QR i barkodova na jednom mjestu" },
+  },
+];

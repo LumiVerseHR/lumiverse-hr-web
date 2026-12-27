@@ -2,13 +2,14 @@ import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { flagships, imageFor, type Flagship } from "@/content/work";
+import { alsoOnHome, flagships, imageFor, type Flagship } from "@/content/work";
 import { Icon } from "@/components/icons/Icon";
 import s from "./sections.module.css";
 import styles from "./Flagships.module.css";
 
 // `bare` drops the heading when the page's own h1 already says it; `only` picks the exhibits, in its order;
-// `teaser` is the homepage's version: its own heading, and a link to the full work page.
+// `teaser` is the homepage's version: its own heading, six more projects as
+// small prints, and a link to the full work page.
 export function Flagships({
   lang,
   dict,
@@ -69,6 +70,21 @@ export function Flagships({
             </article>
           ))}
         </div>
+        {teaser && (
+          <ul className={styles.also}>
+            {alsoOnHome.map((item) => (
+              <li key={item.slug}>
+                <a href={localePath(lang, `/${item.slug}`)} className={styles.small}>
+                  <span className={`${styles.frame} ${styles.smallFrame}`}>
+                    <Image src={imageFor(item.image, lang)} alt="" fill sizes="(max-width: 960px) 46vw, 30vw" className={styles.shot} />
+                  </span>
+                  <span className={styles.smallName}>{item.name}</span>
+                  <span className={styles.line}>{item.line[lang]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         {teaser && (
           <a href={localePath(lang, "/work")} className={`${s.arrowLink} ${styles.more}`}>
             {dict.flagships.all}
