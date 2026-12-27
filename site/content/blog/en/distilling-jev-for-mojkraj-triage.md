@@ -4,7 +4,7 @@ description: A 322M model on our own GPU now makes most of MOJ KRAJ.'s triage ca
 date: 2026-09-22
 tags: [Build Log, AI Evaluation]
 related: [mojkraj]
-image: /images/og/mojkraj.jpg
+image: /og/blog/distilling-jev-for-mojkraj-triage.jpg
 ---
 
 [MOJ KRAJ.](/mojkraj) is a Croatian news portal written by AI under human editorial oversight. Every item that enters its newsroom gets a triage decision before anyone writes about it. That's about 13,000 items a week, from 145 sources.

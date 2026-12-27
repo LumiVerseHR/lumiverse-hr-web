@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/chrome/Header";
 import styles from "@/components/blog/Blog.module.css";
@@ -88,6 +89,11 @@ export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {
                       <span className={styles.itemTitle}>{post.title}</span>
                       <span className={styles.itemDesc}>{post.description}</span>
                     </span>
+                    {post.image && (
+                      <span className={styles.thumb}>
+                        <Image src={post.image} alt="" width={1200} height={630} sizes="(max-width: 640px) 100vw, 340px" />
+                      </span>
+                    )}
                   </a>
                 </li>
               ))}

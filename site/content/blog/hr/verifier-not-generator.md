@@ -4,12 +4,14 @@ description: "Generiranje je pojeftinilo, a AI rezultat vrijednim čini ono što
 date: 2026-09-24
 tags: [Agentic Engineering, AI Quality]
 related: [air-laser, overserved]
-image: /images/og/air-laser.jpg
+image: /og/blog/verifier-not-generator.jpg
 ---
 
 Danas svaki model može napisati kod, članak, razinu igre ili ulazne podatke za simulaciju. Taj je dio postao obična roba i svakim je kvartalom sve jeftiniji.
 
 Zato kad nas netko pita što zapravo donosimo AI projektu, iskren odgovor rijetko glasi „bolji prompt”. Donosimo ono što dolazi *nakon* modela i odlučuje smije li njegov rezultat u produkciju. Generator može kupiti svatko. Provjeravač morate izgraditi sami.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/verifier-not-generator/gate-hr-sm.webp" width="840" height="808"><img src="/blog/verifier-not-generator/gate-hr.webp" width="1632" height="468" alt="Dijagram: rezultat generatora ide provjeravaču; što prođe, ide stvarnim korisnicima, a što padne, vraća se ili odbacuje" loading="lazy"></picture><figcaption>Prvi okvir može kupiti svatko. Pravi je posao u drugome.</figcaption></figure>
 
 Nisam krenuo od te teze. Do nje sam stalno iznova dolazio kad sam se osvrnuo na naše projekte i zapitao se gdje je zapravo završio najteži dio posla.
 
@@ -21,11 +23,15 @@ Nisam krenuo od te teze. Do nje sam stalno iznova dolazio kad sam se osvrnuo na 
 
 Zato smo napravili bota koji igru igra kako treba: tornjeve postavlja prema pokrivenosti, veću važnost daje poljima blizu izlaza, štedi novac i kupuje nadogradnje. Kad je naučio dobro igrati, ručno podešeni parametri težine izgubili su smisao. Svaki val sada raste sve dok ga bot jedva ne preživi. Svih 140 razina podešeno je prema nečemu što ih je stvarno odigralo, a ne prema nagađanju dizajnera.
 
+<figure class="exhibit"><img src="/work/overserved/overserved-1.jpg" width="1440" height="900" alt="Overserved u igri: izometrijska razina s tornjevima uz put od prijave do izlaza" loading="lazy"><figcaption>Jedna od 140 razina koje bot odigra prije čovjeka.</figcaption></figure>
+
 ### The Aimito: model koji čita majice
 
 [The Aimito](/hr/aimito) sam generira svoj katalog odjeće s motivima iz stripova. Modeli za slike odlično izrađuju dizajne, ali loše primjećuju da je tekst na dizajnu krivo napisan ili da je nakon uklanjanja pozadine oko motiva ostao vidljiv rub.
 
 Multimodalni model koji radi na lokalnom hardveru pregledava svaki dizajn prilikom objave. Ponovno pročita tekst, uoči loše izrezane motive i označi sve što nije za tisak. Nema poziva u cloud ni troška po slici, pa može provjeriti baš sve, i to svaki put.
+
+<figure class="exhibit"><img src="/work/aimito/aimito-designs.jpg" width="1280" height="800" alt="Mreža Aimito dizajna: značke, dijalozi s greškama, maskote i nutritivne deklaracije" loading="lazy"><figcaption>Katalog The Aimita. Većina dizajna sadrži tekst, pa ga netko mora ponovno pročitati.</figcaption></figure>
 
 ### Rentalica: prvo jednako, onda bolje
 
@@ -38,6 +44,8 @@ Prije bilo kakvih novosti nova je verzija morala dokazano raditi isto kao stari 
 [Air-laser](/hr/air-laser) je fizikalna projektna studija od 49 stranica. Izračunala ju je petlja agenata koja pokreće dvanaestak open-source simulatora. Planer predlaže, koder piše ulazne podatke, izvršitelj pokreće simulacije, analitičar crta grafikone. Zatim kritičar, prije nego što se ijednom rezultatu povjeruje, provjerava mjerne jedinice, konvergenciju i fizikalnu uvjerljivost u odnosu na objavljenu literaturu.
 
 U jednom je trenutku simulacija prekrasno reproducirala svjetlosnu krivulju stvarne iskre u zraku. Bio je to upravo onakav grafikon oko kojeg se gradi cijelo poglavlje, a bio je pogrešan. Solver nije poštovao očuvanje energije. Kad smo ga ispravno izgradili iznova, lažni faktor pojačanja pao je s 1407× na 1,4×, a s njim je nestalo i slaganje sa stvarnom krivuljom. Rezultat smo povukli i objavili ga onakvog kakav jest.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/verifier-not-generator/retraction-hr-sm.webp" width="840" height="416"><img src="/blog/verifier-not-generator/retraction-hr.webp" width="1632" height="408" alt="Dva stupca: pojačanje od 1407× uz pogrešan solver i 1,4× nakon ispravne izrade uz očuvanje energije" loading="lazy"></picture><figcaption>U ovom bi mjerilu drugi stupac bio tanji od piksela. Nacrtali smo ga širim da se uopće vidi.</figcaption></figure>
 
 > Niz simulacija koji nikad ništa ne povuče nije pažljiv, nego neopovrgljiv.
 

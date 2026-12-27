@@ -4,10 +4,12 @@ description: We benchmarked Whisper on real Croatian podcasts, then tested every
 date: 2026-08-27
 tags: [Build Log, Speech AI]
 related: [titlomat]
-image: /images/og/titlomat.jpg
+image: /og/blog/every-obvious-fix-made-it-worse.jpg
 ---
 
 YouTube doesn't auto-caption Croatian. [Titlomat](/titlomat) does: it listens to a channel's new videos and puts Croatian and English subtitles on them, with no uploads and no timeline editing.
+
+<figure class="exhibit"><img src="/work/titlomat/titlomat-1.jpg" width="1440" height="900" alt="Titlomat landing page: automatic Croatian and English subtitles for YouTube" loading="lazy"><figcaption>Titlomat. The headline says every new video gets subtitles in about five minutes.</figcaption></figure>
 
 The engine underneath is Whisper, the open speech-recognition model. Everyone knows roughly how good Whisper is on English. Nobody could tell us how good it is on a Croatian podcast. So before building features, we built a way to measure it.
 
@@ -45,6 +47,8 @@ So we spent the same day testing the obvious fixes.
 
 **Higher precision, bigger batches.** No change at all. 5.28% at float32 and float16, 1.85% at every batch size.
 
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/every-obvious-fix-made-it-worse/fixes-en-sm.webp" width="840" height="756"><img src="/blog/every-obvious-fix-made-it-worse/fixes-en.webp" width="1632" height="668" alt="Bar chart of word error rate on the tech podcast: 12.48% with no fix, 12.48% with language detection, 16.79% with a Croatian topic prompt, 17.93% with an English terms prompt, 28.12% with the turbo model; the ship limit is 5%" loading="lazy"></picture><figcaption>Every fix we tried on the tech podcast. None got closer to the limit.</figcaption></figure>
+
 Then the measurement that explained all of it. We diffed Whisper's output against the references word by word, looking for repeated mistakes, the kind a custom dictionary could correct.
 
 There were **none**. Not one substitution appeared twice, on any clip. Every error was a one-off: a Croatian ending slightly wrong, or a word boundary misheard. *Tržište* ("market") came out as *tržiš to*. *Vještine koje* ("skills that") came out as *viši ti neko*.
@@ -58,6 +62,8 @@ The benchmark said a vocabulary prompt makes things worse, and that a dictionary
 Seventeen days later, a feature went out that seeded Whisper with each channel's custom dictionary as its initial prompt. It's an idea that sounds right: tell the model the names it's going to hear. It was the fix the benchmark had already measured, and rejected.
 
 It shipped at 10:17 and was reverted at 10:56. The revert deleted a database migration that production had already applied, so the backend couldn't find its own schema version and started crash-looping. The migration was restored at 11:30, and the orphaned column dropped at 11:39.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/every-obvious-fix-made-it-worse/morning-en-sm.webp" width="840" height="784"><img src="/blog/every-obvious-fix-made-it-worse/morning-en.webp" width="1632" height="448" alt="Timeline: shipped at 10:17, reverted at 10:56, backend crash-looping until the migration was restored at 11:30, orphaned column dropped at 11:39" loading="lazy"></picture><figcaption>82 minutes, for an idea the benchmark had already rejected.</figcaption></figure>
 
 Nothing about that morning was hard. The measurement existed, and the decision just didn't consult it.
 

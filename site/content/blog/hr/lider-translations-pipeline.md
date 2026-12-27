@@ -4,12 +4,14 @@ description: Kako članke hrvatske redakcije svaki dan prevodimo na deset jezika
 date: 2026-09-10
 tags: [Build Log, AI Translation]
 related: [lider-translations]
-image: /images/og/lider-translations.jpg
+image: /og/blog/lider-translations-pipeline.jpg
 ---
 
 [Lider](https://hr.lider.media) objavljuje hrvatske poslovne vijesti. Zadatak je bilo lako izreći, a nezgodno izvesti: *cijelu* redakciju učiniti čitljivom na još deset jezika. Ne pomno odabran uzorak, nego cijelu tiskanu i web arhivu, uz svaki novi članak, svaki dan, i to svaki jezik na vlastitom, pravom news portalu.
 
 Danas je to jedanaest aktivnih WordPress stranica: hrvatski izvornik te stranice na engleskom, njemačkom, francuskom, talijanskom, španjolskom, ruskom, turskom, kineskom, japanskom i mađarskom. Svaka prevedena stranica ima oko 142.000 članaka, ukupno oko 1,4 milijuna, a dnevni zadatak brine se da budu ažurne.
+
+<figure class="exhibits"><img src="/work/lider-translations/lidertranslations-1.jpg" width="1440" height="900" alt="Prevedeni članak na en.lider.media, na engleskom" loading="lazy"><img src="/work/lider-translations/lidertranslations-2.jpg" width="1440" height="900" alt="Članak na fr.lider.media, na francuskom" loading="lazy"><img src="/work/lider-translations/lidertranslations-3.jpg" width="1440" height="900" alt="Članak na ru.lider.media, na ruskom" loading="lazy"><img src="/work/lider-translations/lidertranslations-4.jpg" width="1440" height="900" alt="Članak na zh.lider.media, na kineskom" loading="lazy"><figcaption>Četiri od deset prevedenih stranica: engleska, francuska, ruska i kineska.</figcaption></figure>
 
 Evo kako sustav radi i što je pošlo po zlu.
 
@@ -23,6 +25,8 @@ Zato glavni posao u sredini obavlja engleski:
 2. **Engleski → ostalih devet**, polazeći od tog čistog engleskog teksta.
 
 Jedan dobar posrednički jezik umjesto deset krhkih izravnih parova. Rjeđi parovi daju bolje rezultate, a za svaki se članak s hrvatskog plaća samo jedan prijevod.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/lider-translations-pipeline/pivot-hr-sm.webp" width="840" height="808"><img src="/blog/lider-translations-pipeline/pivot-hr.webp" width="1632" height="848" alt="Dijagram: hrvatski se jednom prevodi na engleski, a s engleskog na njemački, francuski, talijanski, španjolski, ruski, turski, kineski, japanski i mađarski" loading="lazy"></picture><figcaption>Jedan prijevod s hrvatskog, zatim devet s čistog engleskog.</figcaption></figure>
 
 ## Niska cijena kao dio arhitekture
 
@@ -68,6 +72,8 @@ Popravak je bio dosadan, ali ispravan:
 - **Provjerite prije nego što platite.** Neposredno prije poziva modela provjerite postoji li baš taj članak već na ciljnom jeziku. Ako postoji, preskočite ga. Provjera stoji jedan upit u bazu, a pogreška jedan prijevod.
 - **Prvo proba, onda čišćenje.** Skripta za čišćenje prebroji duplikate, pokaže što bi obrisala, zadrži najnoviju kopiju i pokrene se tek kad za potvrdu upišete `DELETE`.
 - **Broj preskočenih upišite u sažetak prolaza**, kako bi se regresija pokazala kao broj, a ne kao iznenađenje.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/lider-translations-pipeline/check-first-hr-sm.webp" width="840" height="896"><img src="/blog/lider-translations-pipeline/check-first-hr.webp" width="1632" height="508" alt="Dijagram toka: za sljedeći se članak provjerava postoji li već na ciljnom jeziku; ako postoji, preskače se i ubraja, inače se prevodi i objavljuje" loading="lazy"></picture><figcaption>Pitanje koje je nedostajalo, postavljeno prije skupog koraka.</figcaption></figure>
 
 Pouka se zapravo ne odnosi na `NOT IN`. Pipeline je imao generator (model) i izdavača (WordPress), ali između njih nije bilo ničega čiji bi posao bio pitati *„treba li ovaj redak uopće postojati?”*. Otkad je za to pitanje netko zadužen, problem se nije vratio.
 

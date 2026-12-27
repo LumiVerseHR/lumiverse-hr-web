@@ -5,10 +5,12 @@ description: Testirali smo Whisper na stvarnim hrvatskim podcastima i isprobali 
 date: 2026-08-27
 tags: [Build Log, Speech AI]
 related: [titlomat]
-image: /images/og/titlomat.jpg
+image: /og/blog/every-obvious-fix-made-it-worse.jpg
 ---
 
 YouTube ne izrađuje automatske titlove na hrvatskom. [Titlomat](/hr/titlomat) ih izrađuje: prati nove videozapise na kanalu i dodaje im hrvatske i engleske titlove, bez uploada i bez ručnog namještanja na vremenskoj crti.
+
+<figure class="exhibit"><img src="/work/titlomat/titlomat-1.jpg" width="1440" height="900" alt="Naslovnica Titlomata: automatski hrvatski i engleski titlovi za YouTube" loading="lazy"><figcaption>Titlomat: svaki novi video dobiva titlove za otprilike pet minuta.</figcaption></figure>
 
 U pozadini radi Whisper, otvoreni model za prepoznavanje govora. Svi otprilike znaju koliko je Whisper dobar na engleskom, ali nitko nam nije znao reći kako se snalazi s hrvatskim podcastom. Zato smo, prije nego što smo počeli razvijati funkcionalnosti, smislili kako to izmjeriti.
 
@@ -46,6 +48,8 @@ Istoga smo dana zato isprobali očite popravke.
 
 **Veća preciznost, veći batchevi.** Bez ikakve promjene: 5,28% i na float32 i na float16, 1,85% uz svaku veličinu batcha.
 
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/every-obvious-fix-made-it-worse/fixes-hr-sm.webp" width="840" height="756"><img src="/blog/every-obvious-fix-made-it-worse/fixes-hr.webp" width="1632" height="668" alt="Stopa pogrešaka na tech podcastu: 12,48% bez popravka, 12,48% uz prepoznavanje jezika, 16,79% uz prompt s hrvatskim riječima, 17,93% uz prompt s engleskim pojmovima, 28,12% s modelom turbo; granica je 5%" loading="lazy"></picture><figcaption>Svi popravci isprobani na tech podcastu. Nijedan nas nije približio granici.</figcaption></figure>
+
 A onda je stiglo mjerenje koje je sve objasnilo. Whisperov izlaz usporedili smo s referentnim transkriptima riječ po riječ i tražili pogreške koje se ponavljaju, upravo one koje bi mogao ispraviti prilagođeni rječnik.
 
 Nije bilo **nijedne**. Nijedna se zamjena nije ponovila, ni u jednom isječku. Svaka je pogreška bila jednokratna: blago pogrešan hrvatski nastavak ili krivo čuta granica između riječi. *Tržište* je postalo *tržiš to*, a *vještine koje* postale su *viši ti neko*.
@@ -59,6 +63,8 @@ Benchmark je pokazao da prompt s vokabularom samo pogoršava rezultat i da rječ
 Sedamnaest dana kasnije u produkciju je otišla funkcionalnost koja je Whisperu kao initial prompt davala prilagođeni rječnik pojedinog kanala. Ideja zvuči logično: unaprijed reći modelu koja će imena čuti. No bio je to upravo onaj popravak koji je benchmark već izmjerio i odbacio.
 
 U rad je pušten u 10:17, a povučen u 10:56. Revert je obrisao migraciju baze koja je u produkciji već bila primijenjena, pa backend nije mogao pronaći vlastitu verziju sheme i stalno se iznova rušio. Migracija je vraćena u 11:30, a zaostali stupac uklonjen u 11:39.
+
+<figure><picture><source media="(max-width: 600px)" srcset="/blog/every-obvious-fix-made-it-worse/morning-hr-sm.webp" width="840" height="784"><img src="/blog/every-obvious-fix-made-it-worse/morning-hr.webp" width="1632" height="448" alt="Vremenska crta: pušteno u rad u 10:17, povučeno u 10:56, backend se stalno rušio dok migracija nije vraćena u 11:30, zaostali stupac uklonjen u 11:39" loading="lazy"></picture><figcaption>82 minute, zbog ideje koju je benchmark već odbacio.</figcaption></figure>
 
 Ništa tog jutra nije bilo teško. Mjerenje je postojalo, samo ga nitko nije pogledao prije odluke.
 
