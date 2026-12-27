@@ -9,7 +9,7 @@ import page from "@/components/page/Page.module.css";
 import { PageHero, pageMetadata } from "@/components/page/PageHero";
 import pricing from "@/components/pricing/Pricing.module.css";
 import { packaged, priceParts } from "@/content/packages.mjs";
-import { packagesCopy } from "@/content/pricing-i18n.mjs";
+import { packagesCopy, t as pricingCopy } from "@/content/pricing-i18n.mjs";
 import { hasLocale, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { jsonLdHtml } from "@/lib/jsonld";
@@ -85,7 +85,7 @@ export default async function PackagePage({ params }: PageProps<"/[lang]/package
           lang={lang}
           path={`/packages/${pkg.id}`}
           home={dict.pages.home}
-          parent={{ label: t.label, path: "/packages" }}
+          parent={{ label: pricingCopy[lang].label, path: "/pricing" }}
           label={c.name}
           title={c.name}
           intro={c.summary}
@@ -145,7 +145,7 @@ export default async function PackagePage({ params }: PageProps<"/[lang]/package
           </aside>
         </div>
         <p className={styles.customNote}>
-          <a href={localePath(lang, "/packages")} style={{ marginLeft: 0 }}>{t.all}</a>
+          <a href={`${localePath(lang, "/pricing")}#packages`} style={{ marginLeft: 0 }}>{t.all}</a>
         </p>
       </main>
     </>

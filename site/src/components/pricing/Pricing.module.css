@@ -143,6 +143,14 @@
   letter-spacing: -0.02em;
 }
 
+.nameLink {
+  text-decoration: none;
+}
+
+.nameLink:hover {
+  color: var(--coral);
+}
+
 .summary {
   margin-top: 8px !important;
   color: var(--text-soft);

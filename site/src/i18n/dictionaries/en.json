@@ -12,8 +12,7 @@
     "cta": "Start a Project",
     "menu": "Menu",
     "close": "Close",
-    "pricing": "Pricing",
-    "packages": "Packages"
+    "pricing": "Pricing"
   },
   "hero": {
     "titleLines": [
@@ -142,8 +141,7 @@
     "cookies": "Cookie preferences",
     "pricing": "Pricing",
     "blog": "Blog",
-    "research": "Research",
-    "packages": "Packages"
+    "research": "Research"
   },
   "consent": {
     "text": "We use analytics cookies to see what’s working.",
