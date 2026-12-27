@@ -43,6 +43,8 @@
   "flagships": {
     "title": "Humans, Amplified.",
     "lede": "Our own products, work for clients, research and experiments. Each one with the number that proves it.",
+    "teaserTitle": "Three products you can open today",
+    "teaserLede": "Our AI employee for webshops, a UK platform we lead the engineering for, and a newsroom we run in public.",
     "open": "Open the case study",
     "all": "All work"
   },
@@ -76,6 +78,7 @@
     ],
     "more": "See every package and price",
     "how": "How we work",
+    "fixedTitle": "Or order one thing at a fixed price",
     "upskillTitle": "Or make your own team AI‑native"
   },
   "notes": {

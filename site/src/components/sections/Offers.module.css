@@ -1,0 +1,84 @@
+.price {
+  margin: 12px 0 0;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.price strong {
+  color: var(--text);
+  font-size: clamp(26px, 2.1vw, 34px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.listTitle {
+  margin: clamp(56px, 6vw, 96px) 0 20px;
+  font-size: clamp(22px, 1.8vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 24px;
+}
+
+/* A price list: hairline rows, two columns on a wide wall. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(32px, 4vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  align-items: baseline;
+  height: 100%;
+  padding: 18px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  text-decoration: none;
+  transition: color 160ms ease-out;
+}
+
+.row:hover {
+  color: var(--coral);
+}
+
+.name {
+  font-size: clamp(17px, 1.3vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.delivery {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  /* The name gets the whole line; price and delivery share the one below. */
+  .name {
+    grid-column: 1 / -1;
+  }
+
+  .amount {
+    text-align: left;
+  }
+
+  .delivery {
+    grid-column: auto;
+  }
+}

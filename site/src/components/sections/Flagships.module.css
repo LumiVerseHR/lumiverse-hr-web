@@ -20,6 +20,8 @@
   height: 78%;
   z-index: -1;
   background: radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 210 166 / 0.16), rgb(255 210 166 / 0.04) 55%, transparent 75%);
+  /* The light fades in, so its top edge never draws a line across the text above. */
+  mask-image: linear-gradient(transparent, #000 90px);
   pointer-events: none;
 }
 

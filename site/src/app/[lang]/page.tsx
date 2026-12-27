@@ -3,14 +3,13 @@ import { Icon } from "@/components/icons/Icon";
 import { ContactBand } from "@/components/sections/ContactBand";
 import { Flagships } from "@/components/sections/Flagships";
 import { Notes } from "@/components/sections/Notes";
-import { Services } from "@/components/sections/Services";
+import { Offers } from "@/components/sections/Offers";
 import { Thesis } from "@/components/sections/Thesis";
 import { Header } from "@/components/chrome/Header";
 import { HashForward } from "@/components/chrome/HashForward";
 import { LaserTitle } from "@/components/effects/LaserTitle";
 import { Beams } from "@/components/hero/Beams";
 import { HeroLaser } from "@/components/hero/HeroLaser";
-import { PackagesTeaser } from "@/components/packages/PackagesTeaser";
 import { hasLocale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import styles from "./page.module.css";
@@ -47,13 +46,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </div>
     </section>
     {/* A short tour: one teaser per area, each ending in a link to its own page. */}
-    <Flagships lang={lang} dict={dict} more />
+    <Flagships lang={lang} dict={dict} only={["moj-kolega", "bridj", "mojkraj"]} teaser />
     <Thesis lang={lang} dict={dict} />
-    <Services lang={lang} dict={dict} doors={false} more={{ href: localePath(lang, "/services"), label: dict.services.how }} />
-    <PackagesTeaser lang={lang} ids={["web-to-video", "ai-prototype", "animated-hero"]} />
+    <Offers lang={lang} dict={dict} />
     <Notes lang={lang} dict={dict} />
     <ContactBand lang={lang} dict={dict} />
-    <HashForward to={{ studio: localePath(lang, "/studio") }} />
+    <HashForward to={{ studio: localePath(lang, "/studio"), research: localePath(lang, "/research") }} />
     </main>
     </>
   );

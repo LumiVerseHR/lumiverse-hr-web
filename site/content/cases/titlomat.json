@@ -21,20 +21,20 @@
     ],
     "showcase": [
       {
-        "src": "/work/titlomat/titlomat-1.jpg",
+        "src": "/work/titlomat/en-titlomat-1.jpg",
         "alt": "Titlomat landing page - automatic Croatian and English subtitles for YouTube",
         "width": 1440,
         "height": 900
       },
       {
-        "src": "/work/titlomat/titlomat-2.jpg",
+        "src": "/work/titlomat/en-titlomat-2.jpg",
         "alt": "Titlomat's three-step flow: connect the channel, publish a video, subtitles are added on YouTube",
         "width": 1440,
         "height": 900
       },
       {
-        "src": "/work/titlomat/titlomat-3.jpg",
-        "alt": "Titlomat pricing - Free, Creator, Pro and Studio credit plans",
+        "src": "/work/titlomat/en-titlomat-3.jpg",
+        "alt": "Titlomat pricing - pay-as-you-go credit packs that never expire, plus monthly plans",
         "width": 1440,
         "height": 900
       }

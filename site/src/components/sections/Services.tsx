@@ -11,8 +11,8 @@ const OFFERS = ["ai-prototype", "custom-ai-build", "embedded-tech-lead"];
 type Pkg = { en: Offer; hr: Offer };
 type Offer = { name: string; summary: string; includes: string[]; proof: string };
 
-// The homepage shows the three ways in and links on; the services page shows them bare under its
-// own h1, then the upskilling offers, the pricing link and the specific doors.
+// The services page shows the three ways in bare under its own h1, then the upskilling offers,
+// the pricing link and the specific doors. The homepage has its own shorter version, Offers.
 export function Services({
   lang,
   dict,

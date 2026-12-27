@@ -2,27 +2,27 @@ import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { flagships, type Flagship } from "@/content/work";
+import { flagships, imageFor, type Flagship } from "@/content/work";
 import { Icon } from "@/components/icons/Icon";
 import s from "./sections.module.css";
 import styles from "./Flagships.module.css";
 
-// `bare` drops the heading when the page's own h1 already says it; `only` narrows the exhibits;
-// `more` adds the link to the full work page (the homepage teaser).
+// `bare` drops the heading when the page's own h1 already says it; `only` picks the exhibits, in its order;
+// `teaser` is the homepage's version: its own heading, and a link to the full work page.
 export function Flagships({
   lang,
   dict,
   bare = false,
   only,
-  more = false,
+  teaser = false,
 }: {
   lang: Locale;
   dict: Dictionary;
   bare?: boolean;
   only?: Flagship["id"][];
-  more?: boolean;
+  teaser?: boolean;
 }) {
-  const shown = only ? flagships.filter((f) => only.includes(f.id)) : flagships;
+  const shown = only ? only.map((id) => flagships.find((f) => f.id === id)!) : flagships;
   // Bare, the items sit right under the page's h1, so they step up to h2.
   const Name = bare ? "h2" : "h3";
   return (
@@ -34,8 +34,8 @@ export function Flagships({
       <div className={s.inner}>
         {!bare && (
           <header className={s.head}>
-            <h2 id="work-title" className={s.title}>{dict.flagships.title}</h2>
-            <p className={s.lede}>{dict.flagships.lede}</p>
+            <h2 id="work-title" className={s.title}>{teaser ? dict.flagships.teaserTitle : dict.flagships.title}</h2>
+            <p className={s.lede}>{teaser ? dict.flagships.teaserLede : dict.flagships.lede}</p>
           </header>
         )}
         <div className={styles.exhibits} data-count={shown.length}>
@@ -43,7 +43,7 @@ export function Flagships({
             <article key={f.id} id={f.id === "air-laser" ? "research" : undefined} className={styles.exhibit}>
               <a href={localePath(lang, `/${f.slug}`)} className={styles.frame} aria-label={`${f.name}: ${dict.flagships.open}`}>
                 <Image
-                  src={f.image}
+                  src={imageFor(f.image, lang)}
                   alt={f.alt[lang]}
                   fill
                   sizes="(max-width: 900px) 92vw, 30vw"
@@ -69,7 +69,7 @@ export function Flagships({
             </article>
           ))}
         </div>
-        {more && (
+        {teaser && (
           <a href={localePath(lang, "/work")} className={`${s.arrowLink} ${styles.more}`}>
             {dict.flagships.all}
             <Icon name="arrow-right" size={16} />

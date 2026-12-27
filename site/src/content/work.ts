@@ -7,19 +7,22 @@ export type Flagship = {
   id: "moj-kolega" | "bridj" | "air-laser" | "country-guides" | "mojkraj" | "overserved";
   slug: string;
   name: string;
-  image: string;
+  /** A product with a site in both languages shows each reader their own. */
+  image: string | Text;
   alt: Text;
   kind: Text;
   stat: { value: string; unit: Text };
   summary: Text;
 };
 
+export const imageFor = (image: string | Text, lang: Locale) => (typeof image === "string" ? image : image[lang]);
+
 export const flagships: Flagship[] = [
   {
     id: "mojkraj",
     slug: "mojkraj",
     name: "MOJ KRAJ.",
-    image: "/work/mojkraj-home.jpg",
+    image: { en: "/work/en-mojkraj-home.jpg", hr: "/work/mojkraj-home.jpg" },
     alt: {
       en: "MOJ KRAJ.'s national front page: a calm, content-first news layout",
       hr: "Naslovnica MOJ KRAJ.-a: miran raspored vijesti u kojem je sadržaj na prvom mjestu",
@@ -35,10 +38,10 @@ export const flagships: Flagship[] = [
     id: "moj-kolega",
     slug: "moj-kolega",
     name: "Moj Kolega",
-    image: "/work/mojkolega-card.jpg",
+    image: { en: "/work/mojkolega-card.jpg", hr: "/work/hr-mojkolega-card.jpg" },
     alt: {
-      en: "Moj Kolega answering a customer in the chat widget on a webshop page",
-      hr: "Moj Kolega odgovara kupcu u chat widgetu na stranici webshopa",
+      en: "Moj Kolega's homepage: your webshop gets a colleague who doesn't go home",
+      hr: "Naslovnica Mojeg Kolege: Vaš webshop dobiva kolegu koji ne ide doma",
     },
     kind: { en: "AI employee · our product", hr: "AI zaposlenik · naš proizvod" },
     stat: { value: "24/7", unit: { en: "on shift", hr: "na smjeni" } },
@@ -53,8 +56,8 @@ export const flagships: Flagship[] = [
     name: "Bridj",
     image: "/work/bridj-card.jpg",
     alt: {
-      en: "Bridj's homepage: what your customers are saying, before anyone thinks to ask",
-      hr: "Naslovnica Bridja: što Vaši klijenti govore, prije nego što itko pomisli pitati",
+      en: "An example insight on Bridj's site: onboarding handoffs putting new customers at risk, with the evidence beside it",
+      hr: "Primjer uvida na stranici Bridja: predaja pri uvođenju ugrožava nove klijente, uz dokaze sa strane",
     },
     kind: { en: "Embedded tech lead · UK", hr: "Tech lead u timu klijenta · UK" },
     stat: { value: "17", unit: { en: "services, every release signed off", hr: "servisa, svako izdanje s našim potpisom" } },
@@ -67,10 +70,10 @@ export const flagships: Flagship[] = [
     id: "air-laser",
     slug: "air-laser",
     name: "Air-laser",
-    image: "/work/airlaser-wire.jpg",
+    image: "/work/air-laser/airlaser-image.jpg",
     alt: {
-      en: "Air-laser voxel images, front and side views of the computed display volume",
-      hr: "Air-laser voksel slike, prednji i bočni pogled na izračunati volumen prikaza",
+      en: "The simulated Air-laser image in 3D: a sphere inside a cube, drawn with 720 points of light",
+      hr: "Simulirana Air-laser slika u 3D-u: kugla u kocki, nacrtana sa 720 točaka svjetla",
     },
     kind: { en: "Independent physics research", hr: "Neovisno istraživanje iz fizike" },
     stat: { value: "49", unit: { en: "pages, computed not built", hr: "stranica, izračunato, ne izgrađeno" } },
@@ -116,7 +119,7 @@ export const flagships: Flagship[] = [
 export type WorkItem = {
   slug: string;
   name: string;
-  image: string;
+  image: string | Text;
   kind: Text;
   fact: Text;
 };
@@ -140,7 +143,7 @@ export const workIndex: WorkItem[] = [
   {
     slug: "titlomat",
     name: "Titlomat",
-    image: "/work/titlomat-1.jpg",
+    image: { en: "/work/en-titlomat-1.jpg", hr: "/work/titlomat-1.jpg" },
     kind: { en: "YouTube subtitles · our product", hr: "YouTube titlovi · naš proizvod" },
     fact: { en: "Croatian and English subtitles, automatically", hr: "Hrvatski i engleski titlovi, automatski" },
   },

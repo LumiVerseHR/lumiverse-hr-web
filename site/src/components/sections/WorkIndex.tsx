@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
-import { workIndex } from "@/content/work";
+import { imageFor, workIndex } from "@/content/work";
 import s from "./sections.module.css";
 import styles from "./WorkIndex.module.css";
 
@@ -46,7 +46,7 @@ export function WorkIndex({ lang, copy }: { lang: Locale; copy: Copy }) {
             {workIndex.map((item, i) => (
               <Image
                 key={item.slug}
-                src={item.image}
+                src={imageFor(item.image, lang)}
                 alt=""
                 fill
                 sizes="40vw"

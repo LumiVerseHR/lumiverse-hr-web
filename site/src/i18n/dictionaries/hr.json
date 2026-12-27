@@ -43,6 +43,8 @@
   "flagships": {
     "title": "Ljudi koji mogu više.",
     "lede": "Naši proizvodi, rad za klijente, istraživanja i eksperimenti. Svaki s brojem koji to dokazuje.",
+    "teaserTitle": "Tri proizvoda koja danas možete otvoriti",
+    "teaserLede": "Naš AI zaposlenik za webshopove, britanska platforma čiji razvoj vodimo i redakcija koju vodimo pred očima javnosti.",
     "open": "Otvorite referencu",
     "all": "Svi radovi"
   },
@@ -76,6 +78,7 @@
     ],
     "more": "Pogledajte sve pakete i cijene",
     "how": "Kako radimo",
+    "fixedTitle": "Ili naručite jednu stvar po fiksnoj cijeni",
     "upskillTitle": "Ili osposobite vlastiti tim za rad s AI‑jem"
   },
   "notes": {
