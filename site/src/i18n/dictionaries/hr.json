@@ -8,6 +8,7 @@
     "services": "Usluge",
     "research": "Istraživanje",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Kontakt",
     "cta": "Pokrenite projekt",
     "menu": "Izbornik",
@@ -30,18 +31,36 @@
     "secondary": "Pogledajte reference",
     "scrollHint": "Skrolajte do radova",
     "exhibit": {
-      "idea": "Ideja",
-      "shipped": "Isporučeno",
+      "what": {
+        "mojkraj": "AI redakcija",
+        "moj-kolega": "AI zaposlenik",
+        "bridj": "Uvidi o klijentima",
+        "titlomat": "YouTube titlovi",
+        "tvrtko": "Podaci o tvrtkama",
+        "lider-translations": "Vijesti na 10 jezika",
+        "country-guides": "14 putnih vodiča",
+        "overserved": "Besplatna igra",
+        "barcoder": "Standardi QR i barkodova"
+      },
+      "pick": "Odaberite eksponat",
       "alt": {
+        "mojkraj": "Monitor na okretnom postolju prikazuje naslovnicu hrvatskog news portala MOJ KRAJ.",
         "moj-kolega": "Laptop na okretnom postolju prikazuje Moj Kolegu, AI zaposlenika koji odgovara kupcu webshopa",
+        "bridj": "Zakrivljeni ultraširoki monitor s tipkovnicom na okretnom postolju prikazuje nadzornu ploču Bridja s rizicima iz razgovora s kupcima",
         "titlomat": "Monitor na okretnom postolju prikazuje naslovnicu Titlomata, automatske hrvatske titlove za YouTube",
-        "bridj": "Zakrivljeni ultraširoki monitor s tipkovnicom na okretnom postolju prikazuje nadzornu ploču Bridja s rizicima iz razgovora s kupcima"
+        "tvrtko": "Laptop na okretnom postolju prikazuje Tvrtko.ai i pretragu hrvatske tvrtke",
+        "lider-translations": "Zakrivljeni ultraširoki monitor na okretnom postolju prikazuje prevedenu naslovnicu Lidera",
+        "country-guides": "Monitor na okretnom postolju prikazuje Croatian Guide, jedan od putnih vodiča Country Guides",
+        "overserved": "Zakrivljeni ultraširoki monitor na okretnom postolju prikazuje razinu igre Overserved",
+        "barcoder": "Laptop na okretnom postolju prikazuje Barcoderov katalog standarda za QR i barkodove"
       }
     }
   },
   "flagships": {
     "title": "Ljudi koji mogu više.",
     "lede": "Naši proizvodi, rad za klijente, istraživanja i eksperimenti. Svaki s brojem koji to dokazuje.",
+    "teaserTitle": "Devet projekata koje danas možete otvoriti",
+    "teaserLede": "Naši proizvodi, rad za klijente i jedna igra. Svi su dostupni na internetu, a iza svakog stoji referenca.",
     "open": "Otvorite referencu",
     "all": "Svi radovi"
   },
@@ -75,6 +94,7 @@
     ],
     "more": "Pogledajte sve pakete i cijene",
     "how": "Kako radimo",
+    "fixedTitle": "Ili naručite jednu stvar po fiksnoj cijeni",
     "upskillTitle": "Ili osposobite vlastiti tim za rad s AI‑jem"
   },
   "notes": {
@@ -136,11 +156,11 @@
     "tagline": "AI proizvodi i provjere zbog kojih ih je sigurno pustiti u rad.",
     "work": "Radovi",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Kontakt",
     "rights": "Sva prava pridržana.",
     "cookies": "Postavke kolačića",
     "pricing": "Cijene",
-    "blog": "Blog",
     "research": "Istraživanje"
   },
   "consent": {
@@ -237,8 +257,10 @@
     },
     "studio": {
       "label": "Studio",
-      "title": "Studio - AI produktni studio iz Zagreba | LumiVerse",
-      "description": "LumiVerse d.o.o. je AI produktni studio iz Zagreba koji vodi osnivač. Gradimo vlastite proizvode i ulazimo u timove da izgradimo njihove.",
+      "title": "Studio igara - zaigrajte Overserved besplatno | LumiVerse",
+      "heading": "Igre koje sami radimo",
+      "intro": "LumiVerse u svijetu igara. Overserved je već dostupan, besplatan je i igra se u pregledniku. Ovdje će mu se pridružiti i druge.",
+      "description": "Igre koje LumiVerse radi u Zagrebu. Overserved, satirični tower defense o vođenju AI tvrtke, igra se besplatno u pregledniku.",
       "company": "Podaci o tvrtki",
       "name": "Tvrtka",
       "address": "Adresa",

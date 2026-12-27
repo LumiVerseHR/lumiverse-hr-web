@@ -3,11 +3,11 @@
     "slug": "tvrtko",
     "meta": {
       "title": "Tvrtko.ai – Croatian Business Intelligence Platform | LumiVerse",
-      "description": "Croatian business intelligence platform: 200,000+ companies, financial data from 2008-2025, credit ratings, and an AI assistant."
+      "description": "Croatian business intelligence platform: 180,000+ companies, financial data from 2008-2025, credit ratings, and an AI assistant."
     },
     "kind": "Business Intelligence Platform",
     "title": "Tvrtko.ai",
-    "subtitle": "Data-driven business decisions for the Croatian market. 200,000+ companies, financial reports from 2008-2025, credit ratings, and an AI assistant that speaks Croatian.",
+    "subtitle": "Data-driven business decisions for the Croatian market. 180,000+ companies, financial reports from 2008-2025, credit ratings, and an AI assistant that speaks Croatian.",
     "ctas": [
       {
         "label": "Try It Free",
@@ -23,17 +23,17 @@
       {
         "src": "/work/tvrtko/tvrtko-ai-landing.jpg",
         "alt": "Tvrtko.ai business intelligence platform showing company search and financial data analysis",
-        "width": 1200,
-        "height": 611
+        "width": 1440,
+        "height": 900
       }
     ],
     "stats": [
       {
-        "value": "200K+",
+        "value": "180K+",
         "label": "Companies"
       },
       {
-        "value": "1.68M+",
+        "value": "1.99M+",
         "label": "Financial Reports"
       },
       {
@@ -145,11 +145,11 @@
     "slug": "tvrtko",
     "meta": {
       "title": "Tvrtko.ai - hrvatska platforma poslovne inteligencije | LumiVerse",
-      "description": "Hrvatska platforma poslovne inteligencije: više od 200.000 tvrtki, financijski podaci od 2008. do 2025., kreditni rejtinzi i AI asistent."
+      "description": "Hrvatska platforma poslovne inteligencije: više od 180.000 tvrtki, financijski podaci od 2008. do 2025., kreditni rejtinzi i AI asistent."
     },
     "kind": "Platforma poslovne inteligencije",
     "title": "Tvrtko.ai",
-    "subtitle": "Poslovne odluke utemeljene na podacima, za hrvatsko tržište. Više od 200.000 tvrtki, financijska izvješća od 2008. do 2025., kreditni rejtinzi i AI asistent koji govori hrvatski.",
+    "subtitle": "Poslovne odluke utemeljene na podacima, za hrvatsko tržište. Više od 180.000 tvrtki, financijska izvješća od 2008. do 2025., kreditni rejtinzi i AI asistent koji govori hrvatski.",
     "ctas": [
       {
         "label": "Isprobajte besplatno",
@@ -165,17 +165,17 @@
       {
         "src": "/work/tvrtko/tvrtko-ai-landing.jpg",
         "alt": "Platforma poslovne inteligencije Tvrtko.ai s pretragom tvrtki i analizom financijskih podataka",
-        "width": 1200,
-        "height": 611
+        "width": 1440,
+        "height": 900
       }
     ],
     "stats": [
       {
-        "value": "200K+",
+        "value": "180K+",
         "label": "Tvrtki"
       },
       {
-        "value": "1.68 mil.+",
+        "value": "1,99 mil.+",
         "label": "Financijskih izvješća"
       },
       {

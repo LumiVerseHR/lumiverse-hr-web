@@ -20,7 +20,7 @@ const sources = {
   "/services": [app("/services"), "src/components/sections/Services.tsx", "src/content/packages.mjs"],
   "/pricing": [app("/pricing"), "src/components/pricing", ...PACKAGES],
   "/research": [app("/research"), "src/components/page/ResearchExplainer.tsx", "content/cases/air-laser.json"],
-  "/studio": [app("/studio"), "src/components/sections/Studio.tsx"],
+  "/studio": [app("/studio"), "src/components/sections/Studio.tsx", "src/components/sections/Games.tsx", "src/content/games.ts"],
   "/contact": [app("/contact"), "src/components/sections/Contact.tsx", "src/components/sections/ContactForm.tsx"],
   "/tech-lead": [app("/tech-lead"), "src/content/landing.ts", "src/components/landing"],
   "/technical-founder": [app("/technical-founder"), "src/content/landing.ts", "src/components/landing"],

@@ -73,10 +73,31 @@
   clip-path: none;
 }
 
-.placard {
+/* The product itself, playing on the rendered panel. */
+.live {
+  position: absolute;
+  display: block;
+}
+
+.controls {
   position: absolute;
   left: 50%;
   bottom: 9%;
+  display: grid;
+  justify-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 28px);
+  transition: opacity 300ms ease-out;
+}
+
+.controls[data-visible] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.placard {
   display: inline-flex;
   align-items: baseline;
   gap: 12px;
@@ -85,13 +106,36 @@
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
   font-family: var(--font-label);
   font-style: italic;
-  opacity: 0;
-  transform: translateX(-50%);
-  transition: opacity 300ms ease-out;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease-out;
 }
 
-.placard[data-visible] {
-  opacity: 1;
+.placard:hover {
+  color: var(--coral);
+}
+
+/* One bar per exhibit; each button is taller than its bar so it is easy to hit. */
+.markers {
+  display: flex;
+}
+
+.marker {
+  width: clamp(28px, 8vw, 36px);
+  height: 28px;
+  padding: 12px 4px;
+  border: 0;
+  background: rgb(255 255 255 / 0.28) content-box;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+
+.marker:hover {
+  background-color: rgb(255 255 255 / 0.6);
+}
+
+.marker[aria-current] {
+  background-color: var(--coral);
 }
 
 .placardName {
@@ -101,7 +145,7 @@
   text-transform: uppercase;
 }
 
-.placardStage {
+.placardWhat {
   color: var(--basswood);
   font-size: 15px;
   font-weight: 500;

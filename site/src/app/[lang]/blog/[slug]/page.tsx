@@ -83,6 +83,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
       <Header
         lang={lang}
         dict={dict}
+        path={`/blog/${slug}`}
         switchTo={{
           en: localePath("en", `/blog/${slug}`),
           hr: m.langs.includes("hr") ? localePath("hr", `/blog/${slug}`) : localePath("hr", "/blog"),

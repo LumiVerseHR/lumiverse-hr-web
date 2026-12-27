@@ -32,6 +32,7 @@ export function Header({
       ["/pricing", dict.nav.pricing],
       ["/research", dict.nav.research],
       ["/studio", dict.nav.studio],
+      ["/blog", dict.nav.blog],
     ] as const
   ).map(([to, label]) => ({ href: localePath(lang, to), label, current: path === to || path.startsWith(`${to}/`) || (to === "/pricing" && path.startsWith("/packages/")) }));
   const cta = { href: localePath(lang, "/contact"), label: dict.nav.cta };

@@ -25,7 +25,7 @@ const LOGO = (() => {
 })();
 mkdirSync(OUT, { recursive: true });
 
-const { packaged, priceParts } = await import(path.join(ROOT, "src/content/packages.mjs"));
+const { coverOf, packaged, priceParts, workFor } = await import(path.join(ROOT, "src/content/packages.mjs"));
 
 // An exhibit on the plinth: the hero's stage plus one solid device, stacked as on the homepage.
 const exhibit = (product) => ({ layers: ["/hero/stage.webp", `/hero/solid-${product}.webp`] });
@@ -36,15 +36,15 @@ const pages = [
   { name: "work", path: "/work", art: { grid: ["/og/moj-kolega.jpg", "/og/overserved.jpg", "/og/lider-translations.jpg", "/og/titlomat.jpg"] } },
   { name: "services", path: "/services", art: exhibit("moj-kolega") },
   { name: "pricing", path: "/pricing", art: exhibit("titlomat") },
-  { name: "research", path: "/research", art: still("/work/air-laser/airlaser-wire.jpg", "contain") },
-  { name: "studio", path: "/studio", art: still("/blog/laser-cut-hero/exhibits.webp") },
+  { name: "research", path: "/research", art: still("/work/air-laser/airlaser-image.jpg") },
+  { name: "studio", path: "/studio", art: still("/work/overserved/overserved-1.jpg") },
   { name: "contact", path: "/contact", art: exhibit("moj-kolega") },
   { name: "blog", path: "/blog", art: still("/blog/laser-cut-hero/cover.webp") },
   { name: "tech-lead", path: "/tech-lead", art: still("/og/bridj.jpg") },
   { name: "technical-founder", path: "/technical-founder", art: still("/og/overserved.jpg") },
   ...packaged.map((pkg) => {
-    const cover = pkg.pack.work?.find((w) => w.shape !== "tall") ?? pkg.pack.work?.[0];
-    return { name: `packages-${pkg.id}`, path: `/packages/${pkg.id}`, art: still(cover.poster), pkg };
+    const cover = coverOf(pkg.pack.work);
+    return { name: `packages-${pkg.id}`, path: `/packages/${pkg.id}`, art: (lang) => still(workFor(cover, lang).poster), pkg };
   }),
 ];
 
@@ -76,8 +76,8 @@ const css = `
   .layers img { position: absolute; width: 112%; left: -6%; top: 50%; transform: translateY(-46%); }
 `;
 
-function html(page, data) {
-  const a = page.art;
+function html(page, data, lang) {
+  const a = typeof page.art === "function" ? page.art(lang) : page.art;
   let art;
   if (a.layers) art = `<div class="layers">${a.layers.map((s) => `<img src="${BASE}${s}">`).join("")}</div>`;
   else if (a.grid) art = `<div class="grid">${a.grid.map((s) => `<div><div class="frame"><img src="${BASE}${s}"></div></div>`).join("")}</div>`;
@@ -135,7 +135,7 @@ for (const lang of ["en", "hr"]) {
     data.title = esc(data.title);
     data.intro = esc(sentences(data.intro, 130));
     data.host = "lumiverse.hr" + (lang === "hr" ? "/hr" : "");
-    await card.setContent(html(page, data), { waitUntil: "networkidle" });
+    await card.setContent(html(page, data, lang), { waitUntil: "networkidle" });
     await card.evaluate(() => document.fonts.ready);
     const png = await card.screenshot({ type: "png" });
     await sharp(png).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(OUT, `${lang}-${page.name}.jpg`));

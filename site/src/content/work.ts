@@ -7,19 +7,22 @@ export type Flagship = {
   id: "moj-kolega" | "bridj" | "air-laser" | "country-guides" | "mojkraj" | "overserved";
   slug: string;
   name: string;
-  image: string;
+  /** A product with a site in both languages shows each reader their own. */
+  image: string | Text;
   alt: Text;
   kind: Text;
   stat: { value: string; unit: Text };
   summary: Text;
 };
 
+export const imageFor = (image: string | Text, lang: Locale) => (typeof image === "string" ? image : image[lang]);
+
 export const flagships: Flagship[] = [
   {
     id: "mojkraj",
     slug: "mojkraj",
     name: "MOJ KRAJ.",
-    image: "/work/mojkraj-home.jpg",
+    image: { en: "/work/en-mojkraj-home.jpg", hr: "/work/mojkraj-home.jpg" },
     alt: {
       en: "MOJ KRAJ.'s national front page: a calm, content-first news layout",
       hr: "Naslovnica MOJ KRAJ.-a: miran raspored vijesti u kojem je sadržaj na prvom mjestu",
@@ -35,10 +38,10 @@ export const flagships: Flagship[] = [
     id: "moj-kolega",
     slug: "moj-kolega",
     name: "Moj Kolega",
-    image: "/work/mojkolega-card.jpg",
+    image: { en: "/work/mojkolega-card.jpg", hr: "/work/hr-mojkolega-card.jpg" },
     alt: {
-      en: "Moj Kolega answering a customer in the chat widget on a webshop page",
-      hr: "Moj Kolega odgovara kupcu u chat widgetu na stranici webshopa",
+      en: "Moj Kolega's homepage: your webshop gets a colleague who doesn't go home",
+      hr: "Naslovnica Mojeg Kolege: Vaš webshop dobiva kolegu koji ne ide doma",
     },
     kind: { en: "AI employee · our product", hr: "AI zaposlenik · naš proizvod" },
     stat: { value: "24/7", unit: { en: "on shift", hr: "na smjeni" } },
@@ -53,8 +56,8 @@ export const flagships: Flagship[] = [
     name: "Bridj",
     image: "/work/bridj-card.jpg",
     alt: {
-      en: "Bridj's homepage: what your customers are saying, before anyone thinks to ask",
-      hr: "Naslovnica Bridja: što Vaši klijenti govore, prije nego što itko pomisli pitati",
+      en: "An example insight on Bridj's site: onboarding handoffs putting new customers at risk, with the evidence beside it",
+      hr: "Primjer uvida na stranici Bridja: predaja pri uvođenju ugrožava nove klijente, uz dokaze sa strane",
     },
     kind: { en: "Embedded tech lead · UK", hr: "Tech lead u timu klijenta · UK" },
     stat: { value: "17", unit: { en: "services, every release signed off", hr: "servisa, svako izdanje s našim potpisom" } },
@@ -67,10 +70,10 @@ export const flagships: Flagship[] = [
     id: "air-laser",
     slug: "air-laser",
     name: "Air-laser",
-    image: "/work/airlaser-wire.jpg",
+    image: "/work/air-laser/airlaser-image.jpg",
     alt: {
-      en: "Air-laser voxel images, front and side views of the computed display volume",
-      hr: "Air-laser voksel slike, prednji i bočni pogled na izračunati volumen prikaza",
+      en: "The simulated Air-laser image in 3D: a sphere inside a cube, drawn with 720 points of light",
+      hr: "Simulirana Air-laser slika u 3D-u: kugla u kocki, nacrtana sa 720 točaka svjetla",
     },
     kind: { en: "Independent physics research", hr: "Neovisno istraživanje iz fizike" },
     stat: { value: "49", unit: { en: "pages, computed not built", hr: "stranica, izračunato, ne izgrađeno" } },
@@ -116,7 +119,7 @@ export const flagships: Flagship[] = [
 export type WorkItem = {
   slug: string;
   name: string;
-  image: string;
+  image: string | Text;
   kind: Text;
   fact: Text;
 };
@@ -133,14 +136,14 @@ export const workIndex: WorkItem[] = [
   {
     slug: "tvrtko",
     name: "Tvrtko.ai",
-    image: "/work/tvrtko-ai-landing.jpg",
+    image: "/work/tvrtko-card.jpg",
     kind: { en: "Business intelligence · our product", hr: "Poslovna inteligencija · naš proizvod" },
-    fact: { en: "200,000+ Croatian companies", hr: "200.000+ hrvatskih tvrtki" },
+    fact: { en: "180,000+ Croatian companies", hr: "180.000+ hrvatskih tvrtki" },
   },
   {
     slug: "titlomat",
     name: "Titlomat",
-    image: "/work/titlomat-1.jpg",
+    image: { en: "/work/en-titlomat-1.jpg", hr: "/work/titlomat-1.jpg" },
     kind: { en: "YouTube subtitles · our product", hr: "YouTube titlovi · naš proizvod" },
     fact: { en: "Croatian and English subtitles, automatically", hr: "Hrvatski i engleski titlovi, automatski" },
   },
@@ -149,7 +152,7 @@ export const workIndex: WorkItem[] = [
     name: "Barcoder",
     image: "/work/barcoder-landing.jpg",
     kind: { en: "Reference platform", hr: "Referentna platforma" },
-    fact: { en: "463 standards across 197 countries", hr: "463 standarda iz 197 zemalja" },
+    fact: { en: "492 standards across 198 countries", hr: "492 standarda iz 198 zemalja" },
   },
   {
     slug: "aimito",
@@ -178,5 +181,45 @@ export const workIndex: WorkItem[] = [
     image: "/work/armyadria-1.jpg",
     kind: { en: "Community platform", hr: "Platforma zajednice" },
     fact: { en: "Built by one fan with no code background, in two weeks", hr: "Izradila jedna obožavateljica bez programiranja, u dva tjedna" },
+  },
+];
+
+// Six more on the homepage, under the three large exhibits: a picture, a name and one line.
+export const alsoOnHome: { slug: string; name: string; image: string | Text; line: Text }[] = [
+  {
+    slug: "titlomat",
+    name: "Titlomat",
+    image: { en: "/work/en-titlomat-1.jpg", hr: "/work/titlomat-1.jpg" },
+    line: { en: "Croatian and English subtitles for YouTube, automatically", hr: "Hrvatski i engleski titlovi za YouTube, automatski" },
+  },
+  {
+    slug: "tvrtko",
+    name: "Tvrtko.ai",
+    image: "/work/tvrtko-card.jpg",
+    line: { en: "Data on 180,000+ Croatian companies, updated daily", hr: "Podaci o više od 180.000 hrvatskih tvrtki, ažurirani svaki dan" },
+  },
+  {
+    slug: "lider-translations",
+    name: "Lider Translations",
+    image: "/work/lider-translations/lidertranslations-4.jpg",
+    line: { en: "One business newsroom, published in 10 languages", hr: "Jedna poslovna redakcija, objavljena na 10 jezika" },
+  },
+  {
+    slug: "country-guides",
+    name: "Country Guides",
+    image: "/work/countryguides-1.jpg",
+    line: { en: "14 travel guides on one codebase", hr: "14 putnih vodiča na jednoj bazi koda" },
+  },
+  {
+    slug: "overserved",
+    name: "Overserved",
+    image: "/work/overserved-card.jpg",
+    line: { en: "A free browser game with 140 levels", hr: "Besplatna igra u pregledniku sa 140 razina" },
+  },
+  {
+    slug: "barcoder",
+    name: "Barcoder",
+    image: "/work/barcoder-landing.jpg",
+    line: { en: "492 QR and barcode standards across 198 countries", hr: "492 standarda za QR i barkodove iz 198 zemalja" },
   },
 ];

@@ -22,9 +22,18 @@
   position: sticky;
   top: 0;
   z-index: 20;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+
+/* The blur sits on its own layer: on the bar itself it would become the containing block of the
+   fixed mobile menu, and the open menu would lose its background. */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgb(14 15 18 / 0.86);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgb(255 255 255 / 0.06);
 }
 
 .wordmark {
@@ -95,7 +104,8 @@
   background: var(--coral-press);
 }
 
-@media (max-width: 900px) {
+/* Six items and the Croatian labels need about 1000px. */
+@media (max-width: 1000px) {
   .bar {
     grid-template-columns: 1fr auto;
   }

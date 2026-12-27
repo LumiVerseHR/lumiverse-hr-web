@@ -4,6 +4,7 @@ import { Header } from "@/components/chrome/Header";
 import styles from "@/components/page/Page.module.css";
 import { PageHero, pageMetadata } from "@/components/page/PageHero";
 import s from "@/components/sections/sections.module.css";
+import { Games } from "@/components/sections/Games";
 import { Notes } from "@/components/sections/Notes";
 import { Studio } from "@/components/sections/Studio";
 import { hasLocale } from "@/i18n/config";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/studio">):
   return pageMetadata(lang, "/studio", p.title, p.description);
 }
 
-// Who we are: the studio and its principles, the company behind it, and what we're writing.
+// The game studio: what we make to be played, then who we are and the company behind it.
 export default async function StudioPage({ params }: PageProps<"/[lang]/studio">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -26,8 +27,9 @@ export default async function StudioPage({ params }: PageProps<"/[lang]/studio">
     <>
       <Header lang={lang} dict={dict} path="/studio" />
       <main className={styles.page}>
-        <PageHero lang={lang} path="/studio" home={dict.pages.home} label={p.label} title={dict.studio.title} />
-        <Studio dict={dict} bare />
+        <PageHero lang={lang} path="/studio" home={dict.pages.home} label={p.label} title={p.heading} intro={p.intro} />
+        <Games lang={lang} />
+        <Studio dict={dict} />
         <section className={s.section} aria-labelledby="company-title">
           <div className={s.inner}>
             <h2 id="company-title" className={styles.factsTitle}>{p.company}</h2>

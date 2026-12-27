@@ -20,6 +20,8 @@
   height: 78%;
   z-index: -1;
   background: radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 210 166 / 0.16), rgb(255 210 166 / 0.04) 55%, transparent 75%);
+  /* The light fades in, so its top edge never draws a line across the text above. */
+  mask-image: linear-gradient(transparent, #000 90px);
   pointer-events: none;
 }
 
@@ -155,5 +157,54 @@
   .exhibits[data-count="1"] .summary {
     flex: none;
     font-size: 17px;
+  }
+}
+
+/* The homepage's six smaller prints: three across, two on a phone. */
+.also {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 3.6vw, 60px) clamp(28px, 3vw, 48px);
+  margin: clamp(56px, 6vw, 96px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.small {
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.smallFrame {
+  margin-bottom: 14px;
+  border-width: 10px;
+}
+
+.small:hover .smallFrame {
+  transform: translateY(-5px);
+}
+
+.smallName {
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.line {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (max-width: 960px) {
+  .also {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 18px;
+  }
+
+  .smallFrame {
+    border-width: 7px;
   }
 }

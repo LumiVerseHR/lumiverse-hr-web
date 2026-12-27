@@ -109,6 +109,10 @@
     grid-template-columns: 1fr;
   }
 
+  .offer {
+    padding: 28px 0;
+  }
+
   .offer + .offer {
     padding-left: 0;
     border-left: 0;

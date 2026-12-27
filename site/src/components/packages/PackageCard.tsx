@@ -1,9 +1,9 @@
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
-import { priceParts } from "@/content/packages.mjs";
+import { coverOf, priceParts, workFor } from "@/content/packages.mjs";
 import { Icon } from "@/components/icons/Icon";
 import pricing from "@/components/pricing/Pricing.module.css";
-import { coverOf, type Work } from "./PackageWork";
+import type { Work } from "./PackageWork";
 import styles from "./Packages.module.css";
 
 type Copy = { name: string; summary: string; includes: string[]; tag?: string; priceNote?: string };
@@ -23,20 +23,18 @@ export function PackageCard({
   pkg,
   lang,
   labels,
-  compact = false,
   level = 3,
 }: {
   pkg: Packaged;
   lang: Locale;
   labels: Labels;
-  compact?: boolean;
   level?: 2 | 3;
 }) {
   const Heading = level === 2 ? "h2" : "h3";
   const c = pkg[lang];
   const p = priceParts(pkg.price, lang) as { lead: string; amount: string; unit: string; then: string };
   const page = localePath(lang, `/packages/${pkg.id}`);
-  const cover = coverOf(pkg.pack.work);
+  const cover = pkg.pack.work && (workFor(coverOf(pkg.pack.work), lang) as Work);
   return (
     <article className={`${pricing.card} ${styles.card}`} id={pkg.id}>
       {cover && (
@@ -59,13 +57,11 @@ export function PackageCard({
       <p className={styles.delivery}>
         {labels.delivery}: {pkg.pack.delivery[lang]}
       </p>
-      {!compact && (
-        <ul className={pricing.includes}>
-          {c.includes.slice(0, 3).map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      )}
+      <ul className={pricing.includes}>
+        {c.includes.slice(0, 3).map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
       <div className={styles.actions}>
         <a href={page} className={styles.more}>
           {labels.more}

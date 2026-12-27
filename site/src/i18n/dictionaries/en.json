@@ -8,6 +8,7 @@
     "services": "Services",
     "research": "Research",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Contact",
     "cta": "Start a Project",
     "menu": "Menu",
@@ -30,18 +31,36 @@
     "secondary": "Explore the work",
     "scrollHint": "Scroll to the work",
     "exhibit": {
-      "idea": "Idea",
-      "shipped": "Shipped",
+      "what": {
+        "mojkraj": "AI newsroom",
+        "moj-kolega": "AI employee",
+        "bridj": "Customer intelligence",
+        "titlomat": "YouTube subtitles",
+        "tvrtko": "Company data",
+        "lider-translations": "News in 10 languages",
+        "country-guides": "14 travel guides",
+        "overserved": "Free browser game",
+        "barcoder": "QR and barcode standards"
+      },
+      "pick": "Choose an exhibit",
       "alt": {
+        "mojkraj": "A monitor on a turntable showing MOJ KRAJ.'s front page, a Croatian news portal",
         "moj-kolega": "A laptop on a turntable showing Moj Kolega, the AI employee answering a webshop customer",
+        "bridj": "A curved ultrawide workstation on a turntable showing the Bridj dashboard, with emerging risks from customer conversations",
         "titlomat": "A monitor on a turntable showing Titlomat's homepage: automatic Croatian subtitles for YouTube",
-        "bridj": "A curved ultrawide workstation on a turntable showing the Bridj dashboard, with emerging risks from customer conversations"
+        "tvrtko": "A laptop on a turntable showing Tvrtko.ai, with a search for a Croatian company",
+        "lider-translations": "A curved ultrawide workstation on a turntable showing Lider's news front page in translation",
+        "country-guides": "A monitor on a turntable showing Croatian Guide, one of the Country Guides travel sites",
+        "overserved": "A curved ultrawide workstation on a turntable showing a level of the game Overserved",
+        "barcoder": "A laptop on a turntable showing Barcoder's catalogue of QR and barcode standards"
       }
     }
   },
   "flagships": {
     "title": "Humans, Amplified.",
     "lede": "Our own products, work for clients, research and experiments. Each one with the number that proves it.",
+    "teaserTitle": "Nine projects you can open today",
+    "teaserLede": "Our own products, client work and a game. All live, and each with a case study behind it.",
     "open": "Open the case study",
     "all": "All work"
   },
@@ -75,6 +94,7 @@
     ],
     "more": "See every package and price",
     "how": "How we work",
+    "fixedTitle": "Or order one thing at a fixed price",
     "upskillTitle": "Or make your own team AI‑native"
   },
   "notes": {
@@ -136,11 +156,11 @@
     "tagline": "AI products, and the checks that make them safe to ship.",
     "work": "Work",
     "studio": "Studio",
+    "blog": "Blog",
     "contact": "Contact",
     "rights": "All rights reserved.",
     "cookies": "Cookie preferences",
     "pricing": "Pricing",
-    "blog": "Blog",
     "research": "Research"
   },
   "consent": {
@@ -237,8 +257,10 @@
     },
     "studio": {
       "label": "Studio",
-      "title": "Studio - A Founder-Led AI Product Studio in Zagreb | LumiVerse",
-      "description": "LumiVerse d.o.o. is a founder-led AI product studio in Zagreb. We build our own products and embed with teams to build theirs.",
+      "title": "Game Studio - Play Overserved Free | LumiVerse",
+      "heading": "Games we make to be played",
+      "intro": "The game side of LumiVerse. Overserved is out now, free and in your browser. More games will join it here.",
+      "description": "Games made by LumiVerse in Zagreb. Overserved, a satirical tower defence about running an AI company, is free to play in your browser.",
       "company": "Company details",
       "name": "Company",
       "address": "Address",

@@ -251,8 +251,7 @@ export const packagesCopy = {
       ["Get it confirmed", "Within 24 hours we confirm the scope and the date, and send the invoice."],
       ["Receive it", "Delivered in the time on the card, with the revisions it includes."]
     ],
-    all: "All packages",
-    teaserLink: "See all packages"
+    all: "All packages"
   },
   hr: {
     heading: "Jedna stvar, jedna cijena",
@@ -273,7 +272,6 @@ export const packagesCopy = {
       ["Dobijte potvrdu", "U roku od 24 sata potvrđujemo opseg i termin te šaljemo račun."],
       ["Primite isporuku", "Isporučeno u roku s kartice, s uključenim izmjenama."]
     ],
-    all: "Svi paketi",
-    teaserLink: "Pogledajte sve pakete"
+    all: "Svi paketi"
   }
 };

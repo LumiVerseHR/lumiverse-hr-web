@@ -43,14 +43,21 @@ export const groups = ["engagement", "upskill", "system", "package"];
 // that case study or the clip itself shows.
 //   shape   "screen" 16:10 browser recording | "wide" 16:9 video | "tall" 9:16 video
 //   site    the address shown in a screen recording's browser bar
-const clip = (name, shape, link, en, hr) => ({
-  video: `/packages/evidence/${name}.mp4`,
-  poster: `/packages/evidence/${name}.webp`,
+// A site that exists in English has its own recording for English pages: `file` and `site` in `en`.
+const media = (name) => ({ video: `/packages/evidence/${name}.mp4`, poster: `/packages/evidence/${name}.webp` });
+const clip = (name, shape, link, { file, ...en }, hr) => ({
+  ...media(name),
   shape,
   ...link,
-  en,
+  en: file ? { ...media(file), ...en } : en,
   hr
 });
+
+// One piece of work as a reader of `lang` sees it.
+export const workFor = (item, lang) => ({ ...item, ...item[lang] });
+
+// The first wide piece of work, for a card's poster: a tall phone video crops badly.
+export const coverOf = (work = []) => work.find((item) => item.shape !== "tall") ?? work[0];
 
 export const work = {
   armyShort: clip("army-short", "tall", { href: "https://www.bts-army-adria.com" },
@@ -71,20 +78,20 @@ export const work = {
   overservedSite: clip("overserved-site", "screen", { href: "https://overserved.lumiverse.hr", site: "overserved.lumiverse.hr" },
     { title: "overserved.lumiverse.hr", caption: "The game's site, with generated characters and motion" },
     { title: "overserved.lumiverse.hr", caption: "Stranica igre, s generiranim likovima i pokretom" }),
-  barcoder: clip("barcoder", "screen", { case: "barcoder", site: "barcoder.lumiverse.hr" },
-    { title: "Barcoder", caption: "463 visual-code standards across 197 countries, as one reference site" },
-    { title: "Barcoder", caption: "463 standarda vizualnih kodova iz 197 zemalja, kao jedna referentna stranica" }),
+  barcoder: clip("barcoder", "screen", { case: "barcoder", site: "docs.barcoder.ai" },
+    { title: "Barcoder", caption: "492 visual-code standards across 198 countries, as one reference site" },
+    { title: "Barcoder", caption: "492 standarda vizualnih kodova iz 198 zemalja, kao jedna referentna stranica" }),
   mojKolegaChat: clip("mojkolega-chat", "screen", { case: "moj-kolega", site: "mojkolega.hr" },
-    { title: "Moj Kolega", caption: "Live on mojkolega.hr, answering a visitor in Croatian" },
+    { file: "mojkolega-chat-en", site: "mojkolega.hr/en", title: "Moj Kolega", caption: "Live on mojkolega.hr, telling a visitor what it costs" },
     { title: "Moj Kolega", caption: "Uživo na mojkolega.hr, odgovara posjetitelju na hrvatskom" }),
   titlomat: clip("titlomat", "screen", { case: "titlomat", site: "titlomat.com" },
-    { title: "Titlomat.com", caption: "The site for our subtitle product, with pricing and sign-up" },
+    { file: "titlomat-en", site: "titlomat.com/en", title: "Titlomat.com", caption: "The site for our subtitle product, with pricing and sign-up" },
     { title: "Titlomat.com", caption: "Stranica našeg proizvoda za titlove, s cijenama i prijavom" }),
   croatianGuide: clip("croatian-guide", "screen", { case: "country-guides", site: "croatian-guide.com" },
     { title: "Croatian Guide", caption: "One of 14 travel guides running on one codebase" },
     { title: "Croatian Guide", caption: "Jedan od 14 turističkih vodiča na jednoj bazi koda" }),
   mojKraj: clip("mojkraj", "screen", { case: "mojkraj", site: "mojkraj.hr" },
-    { title: "MOJ KRAJ.", caption: "A Croatian news portal, with an auto-translated English mirror" },
+    { file: "mojkraj-en", site: "mojkraj.hr/en", title: "MOJ KRAJ.", caption: "The automatically translated English edition of a Croatian news portal" },
     { title: "MOJ KRAJ.", caption: "Hrvatski news portal, s automatski prevedenim engleskim zrcalom" })
 };
 
@@ -674,8 +681,8 @@ export const products = [
   },
   {
     slug: "tvrtko",
-    en: { name: "Tvrtko.ai", summary: "Croatian business intelligence: 200K+ companies." },
-    hr: { name: "Tvrtko.ai", summary: "Poslovna inteligencija za Hrvatsku: 200K+ tvrtki." }
+    en: { name: "Tvrtko.ai", summary: "Croatian business intelligence: 180K+ companies." },
+    hr: { name: "Tvrtko.ai", summary: "Poslovna inteligencija za Hrvatsku: 180K+ tvrtki." }
   }
 ];
 

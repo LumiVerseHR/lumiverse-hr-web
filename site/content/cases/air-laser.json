@@ -22,6 +22,12 @@
     ],
     "showcase": [
       {
+        "src": "/work/air-laser/airlaser-image.jpg",
+        "alt": "The simulated image in 3D: a sphere inside a cube, drawn with 720 points of light",
+        "width": 1440,
+        "height": 900
+      },
+      {
         "src": "/work/air-laser/airlaser-wire.jpg",
         "alt": "Computed voxel image - a cube-plus-sphere wireframe drawn in plasma sparks, front and side projection",
         "width": 1440,
@@ -255,6 +261,12 @@
       }
     ],
     "showcase": [
+      {
+        "src": "/work/air-laser/airlaser-image.jpg",
+        "alt": "Simulirana slika u 3D-u: kugla u kocki, nacrtana sa 720 točaka svjetla",
+        "width": 1440,
+        "height": 900
+      },
       {
         "src": "/work/air-laser/airlaser-wire.jpg",
         "alt": "Izračunata voxel slika - žičani model kocke i kugle iscrtan plazmenim iskrama, prednja i bočna projekcija",
