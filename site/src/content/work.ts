@@ -136,9 +136,9 @@ export const workIndex: WorkItem[] = [
   {
     slug: "tvrtko",
     name: "Tvrtko.ai",
-    image: "/work/tvrtko-ai-landing.jpg",
+    image: "/work/tvrtko-card.jpg",
     kind: { en: "Business intelligence · our product", hr: "Poslovna inteligencija · naš proizvod" },
-    fact: { en: "200,000+ Croatian companies", hr: "200.000+ hrvatskih tvrtki" },
+    fact: { en: "180,000+ Croatian companies", hr: "180.000+ hrvatskih tvrtki" },
   },
   {
     slug: "titlomat",
@@ -152,7 +152,7 @@ export const workIndex: WorkItem[] = [
     name: "Barcoder",
     image: "/work/barcoder-landing.jpg",
     kind: { en: "Reference platform", hr: "Referentna platforma" },
-    fact: { en: "463 standards across 197 countries", hr: "463 standarda iz 197 zemalja" },
+    fact: { en: "492 standards across 198 countries", hr: "492 standarda iz 198 zemalja" },
   },
   {
     slug: "aimito",
@@ -196,7 +196,7 @@ export const alsoOnHome: { slug: string; name: string; image: string | Text; lin
     slug: "tvrtko",
     name: "Tvrtko.ai",
     image: "/work/tvrtko-card.jpg",
-    line: { en: "Data on Croatian companies, updated daily", hr: "Podaci o hrvatskim tvrtkama, ažurirani svaki dan" },
+    line: { en: "Data on 180,000+ Croatian companies, updated daily", hr: "Podaci o više od 180.000 hrvatskih tvrtki, ažurirani svaki dan" },
   },
   {
     slug: "lider-translations",
@@ -220,6 +220,6 @@ export const alsoOnHome: { slug: string; name: string; image: string | Text; lin
     slug: "barcoder",
     name: "Barcoder",
     image: "/work/barcoder-landing.jpg",
-    line: { en: "The world’s QR and barcode standards, in one reference", hr: "Svjetski standardi QR i barkodova na jednom mjestu" },
+    line: { en: "492 QR and barcode standards across 198 countries", hr: "492 standarda za QR i barkodove iz 198 zemalja" },
   },
 ];

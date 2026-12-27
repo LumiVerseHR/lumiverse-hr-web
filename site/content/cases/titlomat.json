@@ -114,7 +114,7 @@
       },
       {
         "title": "Start Free, Scale When Ready",
-        "lede": "Credits-based pricing. No credit card to start, no contracts to escape.",
+        "lede": "Buy credits from €5 and they never expire, or pay less per credit on a monthly plan. No credit card to start.",
         "blocks": [
           {
             "type": "plans",
@@ -142,14 +142,6 @@
                 "period": "per month",
                 "features": [
                   "20,000 credits"
-                ]
-              },
-              {
-                "name": "Studio",
-                "price": "€149",
-                "period": "per month",
-                "features": [
-                  "85,000 credits"
                 ]
               }
             ]
@@ -217,7 +209,7 @@
       },
       {
         "src": "/work/titlomat/titlomat-3.jpg",
-        "alt": "Cjenik Titlomata - kreditni paketi Free, Creator, Pro i Studio",
+        "alt": "Cjenik Titlomata - paketi kredita koji ne ističu i mjesečni paketi",
         "width": 1440,
         "height": 900
       }
@@ -297,7 +289,7 @@
       },
       {
         "title": "Krenite besplatno, rastite kad budete spremni",
-        "lede": "Naplata po kreditima. Bez kartice na početku i bez ugovora iz kojeg se treba izvlačiti.",
+        "lede": "Kupite kredite već od 5 € i ne ističu, ili ih mjesečnim paketom dobijte jeftinije. Za početak ne treba kartica.",
         "blocks": [
           {
             "type": "plans",
@@ -325,14 +317,6 @@
                 "period": "mjesečno",
                 "features": [
                   "20.000 kredita"
-                ]
-              },
-              {
-                "name": "Studio",
-                "price": "€149",
-                "period": "mjesečno",
-                "features": [
-                  "85.000 kredita"
                 ]
               }
             ]

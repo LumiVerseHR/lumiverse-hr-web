@@ -78,9 +78,9 @@ export const work = {
   overservedSite: clip("overserved-site", "screen", { href: "https://overserved.lumiverse.hr", site: "overserved.lumiverse.hr" },
     { title: "overserved.lumiverse.hr", caption: "The game's site, with generated characters and motion" },
     { title: "overserved.lumiverse.hr", caption: "Stranica igre, s generiranim likovima i pokretom" }),
-  barcoder: clip("barcoder", "screen", { case: "barcoder", site: "barcoder.lumiverse.hr" },
-    { title: "Barcoder", caption: "463 visual-code standards across 197 countries, as one reference site" },
-    { title: "Barcoder", caption: "463 standarda vizualnih kodova iz 197 zemalja, kao jedna referentna stranica" }),
+  barcoder: clip("barcoder", "screen", { case: "barcoder", site: "docs.barcoder.ai" },
+    { title: "Barcoder", caption: "492 visual-code standards across 198 countries, as one reference site" },
+    { title: "Barcoder", caption: "492 standarda vizualnih kodova iz 198 zemalja, kao jedna referentna stranica" }),
   mojKolegaChat: clip("mojkolega-chat", "screen", { case: "moj-kolega", site: "mojkolega.hr" },
     { file: "mojkolega-chat-en", site: "mojkolega.hr/en", title: "Moj Kolega", caption: "Live on mojkolega.hr, telling a visitor what it costs" },
     { title: "Moj Kolega", caption: "Uživo na mojkolega.hr, odgovara posjetitelju na hrvatskom" }),
@@ -681,8 +681,8 @@ export const products = [
   },
   {
     slug: "tvrtko",
-    en: { name: "Tvrtko.ai", summary: "Croatian business intelligence: 200K+ companies." },
-    hr: { name: "Tvrtko.ai", summary: "Poslovna inteligencija za Hrvatsku: 200K+ tvrtki." }
+    en: { name: "Tvrtko.ai", summary: "Croatian business intelligence: 180K+ companies." },
+    hr: { name: "Tvrtko.ai", summary: "Poslovna inteligencija za Hrvatsku: 180K+ tvrtki." }
   }
 ];
 
