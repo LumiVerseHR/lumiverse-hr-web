@@ -208,9 +208,9 @@
     "research": {
       "label": "Research",
       "title": "Research - Agentic Engineering and AI Verification | LumiVerse",
-      "description": "Independent research in computational physics and AI verification: a 49-page simulation study of a hologram floating in open air, and how we check AI output.",
+      "description": "Independent research in physics, AI engines and AI verification: a simulated hologram in open air, and an engine that ran Qwen4 1.9 times as fast as llama.cpp.",
       "heading": "Hard problems, checked twice",
-      "intro": "Independent research in computational physics and AI verification. We test our methods where mistakes are expensive and easy to spot, cross-check every result against published science, and retract the ones that fail.",
+      "intro": "Independent research in computational physics, AI engines and AI verification. We test our methods where mistakes are expensive and easy to spot, cross-check every result against published science, and retract the ones that fail.",
       "notesTitle": "Research notes",
       "explainer": {
         "label": "Computational physics",
@@ -253,6 +253,84 @@
         "paper": "Read the 49-page study",
         "case": "How we built it",
         "figure": "Computed, not photographed: cross the two beams at a wider angle and the glow shrinks from a streak (left) to a single point (right)."
+      },
+      "engine": {
+        "label": "AI engines",
+        "title": "How fast can one graphics card think?",
+        "lede": "When Qwen4, an open AI model, came out in December 2026, we wrote our own engine to run it on one workstation card. Four days later it answered 1.9 times as fast as llama.cpp, the standard open-source engine, on the same ten questions.",
+        "how": "What made it faster",
+        "steps": [
+          [
+            "Fewer, bigger steps",
+            "Our first version sent the card about 4,300 tiny jobs for every token, the piece of a word a model writes at a time. Merging them took a short test sentence from 26 to 225 tokens a second in one day."
+          ],
+          [
+            "Guess ahead, then check",
+            "The model drafts the next two tokens cheaply, then checks them together in one pass. Good guesses are kept, wrong ones are thrown away."
+          ],
+          [
+            "Never wait for the processor",
+            "A whole round of guessing and checking now runs on the card in one go, instead of stopping after every step."
+          ],
+          [
+            "Check every version",
+            "AI engines disagree slightly by nature: llama.cpp run on the processor and on the card picks a different top token about 7% of the time. We kept a change only if ours stayed about that close."
+          ]
+        ],
+        "chart": {
+          "title": "Tokens a second, same ten questions",
+          "runs": {
+            "llama": "the standard open-source engine",
+            "v6": "small steps merged",
+            "v7": "guesses two tokens ahead",
+            "v8": "a whole round in one go",
+            "v9": "fewer jobs when checking",
+            "v12": "guesses from the 65,536 most common tokens",
+            "v13": "guessing part rebuilt",
+            "v15": "a few more jobs merged",
+            "v20": "long documents, and a better guessing part"
+          },
+          "caption": "One answer at a time on one NVIDIA RTX PRO 6000. The thin line marks llama.cpp. Versions left out were dead ends, didn't change this speed or weren't timed on these questions."
+        },
+        "failed": "What didn't work",
+        "failedLede": "Four ideas that looked right and weren't.",
+        "deadEnds": [
+          [
+            "Reading shared parts once",
+            "Tokens checked together often need the same parts of the model, so we read each part only once. Correct, but no faster: the card's own cache was already doing it."
+          ],
+          [
+            "Fixing a delay that wasn't there",
+            "We moved a lookup from the processor to the card to close a gap. There was no gap. We had compared timings taken under different load."
+          ],
+          [
+            "Guessing three tokens ahead",
+            "One more guess halved the speed, from about 340 to 174. Everything else was tuned for two."
+          ],
+          [
+            "A record on one sentence",
+            "One version reached 342 on our short test sentence and gained nothing on real questions. That is why the chart uses real questions."
+          ]
+        ],
+        "facts": [
+          [
+            "1.9×",
+            "As fast as llama.cpp, on the same ten questions"
+          ],
+          [
+            "3.2 min",
+            "To read a prompt of a million tokens, down from 7.8"
+          ],
+          [
+            "17,562",
+            "Short requests in a 20-minute stress test, without an error"
+          ],
+          [
+            "13 days",
+            "Answering our own projects' requests in December 2026"
+          ]
+        ],
+        "honest": "What it is, and isn't: one model, one card and one answer at a time, always taking the most likely next token. With the randomness that chat usually uses, it runs about a quarter slower. Speeds move by about 4% between runs. The first five versions were only timed on one short sentence, so they aren't in the chart, and llama.cpp is the build we ran on 4 December 2026."
       }
     },
     "studio": {
