@@ -208,9 +208,9 @@
     "research": {
       "label": "Istraživanje",
       "title": "Istraživanje - agentno inženjerstvo i provjera AI-ja | LumiVerse",
-      "description": "Neovisno istraživanje u računalnoj fizici i provjeri AI-ja: simulacijska studija od 49 stranica o hologramu u otvorenom zraku i kako provjeravamo AI rezultate.",
+      "description": "Neovisno istraživanje u fizici, AI pogonima i provjeri AI-ja: simulirani hologram u zraku i pogon koji Qwen4 pokreće 1,9 puta brže od llama.cpp-a.",
       "heading": "Teški problemi, provjereni dvaput",
-      "intro": "Neovisno istraživanje u računalnoj fizici i provjeri AI-ja. Svoje metode isprobavamo ondje gdje su greške skupe i lako se vide, svaki rezultat provjeravamo prema objavljenoj znanosti, a onaj koji ne prođe provjeru povlačimo.",
+      "intro": "Neovisno istraživanje u računalnoj fizici, AI pogonima i provjeri AI-ja. Svoje metode isprobavamo ondje gdje su greške skupe i lako se vide, svaki rezultat provjeravamo prema objavljenoj znanosti, a onaj koji ne prođe provjeru povlačimo.",
       "notesTitle": "Bilješke iz istraživanja",
       "explainer": {
         "label": "Računalna fizika",
@@ -253,6 +253,84 @@
         "paper": "Pročitajte studiju od 49 stranica",
         "case": "Kako smo je izradili",
         "figure": "Izračunato, ne snimljeno: kad se dvije zrake križaju pod većim kutom, sjaj se skuplja iz pruge (lijevo) u jednu točku (desno)."
+      },
+      "engine": {
+        "label": "AI pogoni",
+        "title": "Koliko brzo može misliti jedna grafička kartica?",
+        "lede": "Kad je u prosincu 2026. izašao Qwen4, otvoreni AI model, napisali smo vlastiti pogon koji ga pokreće na jednoj kartici u radnoj stanici. Četiri dana poslije odgovarao je 1,9 puta brže od llama.cpp-a, standardnog open-source pogona, na istih deset pitanja.",
+        "how": "Što ga je ubrzalo",
+        "steps": [
+          [
+            "Manje koraka, ali većih",
+            "Prva verzija slala je kartici oko 4.300 sitnih poslova za svaki token, dio riječi koji model ispisuje odjednom. Spajanjem tih poslova kratka probna rečenica u jednom je danu ubrzala s 26 na 225 tokena u sekundi."
+          ],
+          [
+            "Pogodi unaprijed, pa provjeri",
+            "Model jeftino predloži sljedeća dva tokena, a zatim ih provjeri zajedno, u jednom prolazu. Dobri prijedlozi ostaju, pogrešni se odbacuju."
+          ],
+          [
+            "Bez čekanja na procesor",
+            "Cijeli krug pogađanja i provjere sada se na kartici izvodi odjednom, umjesto da staje nakon svakog koraka."
+          ],
+          [
+            "Provjeri svaku verziju",
+            "AI pogoni se po prirodi malo razlikuju: llama.cpp na procesoru i na kartici u oko 7% slučajeva izabere drugi najvjerojatniji token. Promjenu smo zadržali samo ako je naš pogon ostao otprilike toliko blizu."
+          ]
+        ],
+        "chart": {
+          "title": "Tokeni u sekundi, istih deset pitanja",
+          "runs": {
+            "llama": "standardni open-source pogon",
+            "v6": "spojeni sitni koraci",
+            "v7": "pogađa dva tokena unaprijed",
+            "v8": "cijeli krug odjednom",
+            "v9": "manje poslova pri provjeri",
+            "v12": "pogađa među 65.536 najčešćih tokena",
+            "v13": "iznova napisan dio za pogađanje",
+            "v15": "još nekoliko spojenih poslova",
+            "v20": "dugi dokumenti i bolji dio za pogađanje"
+          },
+          "caption": "Jedan po jedan odgovor na jednoj kartici NVIDIA RTX PRO 6000. Tanka crta označava llama.cpp. Verzije kojih nema bile su slijepe ulice, nisu promijenile ovu brzinu ili nisu mjerene na ovim pitanjima."
+        },
+        "failed": "Što nije uspjelo",
+        "failedLede": "Četiri ideje koje su izgledale dobro, a nisu bile.",
+        "deadEnds": [
+          [
+            "Zajedničke dijelove čitaj jednom",
+            "Tokeni koji se provjeravaju zajedno često trebaju iste dijelove modela, pa smo svaki dio čitali samo jednom. Točno, ali ne i brže: predmemorija kartice to je već radila."
+          ],
+          [
+            "Popravak kašnjenja kojeg nije bilo",
+            "Jedno smo pretraživanje preselili s procesora na karticu da zatvorimo prazninu. Praznine nije bilo. Usporedili smo mjerenja pod različitim opterećenjem."
+          ],
+          [
+            "Pogađanje tri tokena unaprijed",
+            "Jedan prijedlog više prepolovio je brzinu, s oko 340 na 174. Sve ostalo bilo je podešeno za dva."
+          ],
+          [
+            "Rekord na jednoj rečenici",
+            "Jedna je verzija na kratkoj probnoj rečenici dosegnula 342, a na stvarnim pitanjima nije donijela ništa. Zato grafikon koristi stvarna pitanja."
+          ]
+        ],
+        "facts": [
+          [
+            "1,9×",
+            "Brzina u odnosu na llama.cpp, na istih deset pitanja"
+          ],
+          [
+            "3,2 min",
+            "Za čitanje upita od milijun tokena, prije 7,8"
+          ],
+          [
+            "17.562",
+            "Kratka zahtjeva u 20-minutnom testu opterećenja, bez greške"
+          ],
+          [
+            "13 dana",
+            "Odgovarao je na zahtjeve naših projekata u prosincu 2026."
+          ]
+        ],
+        "honest": "Što jest, a što nije: jedan model, jedna kartica i jedan po jedan odgovor, uvijek s najvjerojatnijim sljedećim tokenom. Uz nasumičnost kakva je uobičajena u chatu radi oko četvrtine sporije. Brzine se između mjerenja razlikuju za oko 4%. Prvih pet verzija mjerili smo samo na jednoj kratkoj rečenici pa ih nema na grafikonu, a llama.cpp je verzija koju smo pokrenuli 4. prosinca 2026."
       }
     },
     "studio": {

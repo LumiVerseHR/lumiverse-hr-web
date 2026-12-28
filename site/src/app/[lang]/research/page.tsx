@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/chrome/Header";
 import styles from "@/components/page/Page.module.css";
+import { EngineStudy } from "@/components/page/EngineStudy";
 import { PageHero, pageMetadata } from "@/components/page/PageHero";
 import { ResearchExplainer } from "@/components/page/ResearchExplainer";
 import { Flagships } from "@/components/sections/Flagships";
@@ -30,6 +31,7 @@ export default async function ResearchPage({ params }: PageProps<"/[lang]/resear
       <Header lang={lang} dict={dict} path="/research" />
       <main className={styles.page}>
         <PageHero lang={lang} path="/research" home={dict.pages.home} label={p.label} title={p.heading} intro={p.intro} />
+        <EngineStudy copy={p.engine as Parameters<typeof EngineStudy>[0]["copy"]} />
         <ResearchExplainer lang={lang} copy={p.explainer as Parameters<typeof ResearchExplainer>[0]["copy"]} />
         <Flagships lang={lang} dict={dict} bare only={["air-laser"]} />
         <Thesis lang={lang} dict={dict} />
