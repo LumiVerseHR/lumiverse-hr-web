@@ -1,7 +1,8 @@
 import type { Locale } from "@/i18n/config";
 
-// The games on the studio page, in the order they hang. A game joins the page by joining this list.
-// Overserved's facts come from its case study (content/cases/overserved.json).
+// The games on the studio page, newest first. A new game goes at the top.
+// Overserved's facts come from its case study (content/cases/overserved.json), Touching Echoes' from
+// its own site and press kit (https://touchingechoes.lumiverse.hr/press/).
 type Text = Record<Locale, string>;
 
 export type Game = {
@@ -9,15 +10,60 @@ export type Game = {
   name: string;
   kind: Text;
   summary: Text;
-  video: { src: string; poster: string; alt: Text };
-  // The first action is the one we want people to take: play it.
-  play?: { label: Text; href: string };
+  video: { src: string; poster: string; width: number; height: number; alt: Text };
+  // The one thing we want people to do: play it, or see it if it isn't out yet.
+  action: { label: Text; href: string };
   links: { label: Text; href: string; external?: boolean }[];
   facts: { value: string; label: Text }[];
   stills: { src: string; width: number; height: number; alt: Text; caption: Text }[];
 };
 
 export const games: Game[] = [
+  {
+    id: "touching-echoes",
+    name: "Touching Echoes",
+    kind: { en: "Story game · coming to Steam for Windows and Mac", hr: "Igra s pričom · stiže na Steam za Windows i Mac" },
+    summary: {
+      en: "Under the Antarctic ice stands a gate that nobody can explain. It opens onto eighteen worlds, and people there have waited a long time for somebody to answer. Lead a small team, mend what’s broken with your own hands and bring everybody home.",
+      hr: "Pod ledom Antarktike stoje vrata koja nitko ne zna objasniti. Vode u osamnaest svjetova, a ljudi ondje dugo čekaju da se netko javi. Predvodite mali tim, vlastitim rukama popravite što je pokvareno i sve vratite kući. Igra je na engleskom.",
+    },
+    video: {
+      src: "/work/touching-echoes/clip.mp4",
+      poster: "/work/touching-echoes/clip.webp",
+      width: 1280,
+      height: 720,
+      alt: {
+        en: "Touching Echoes being played: the gate opens, a team crosses two worlds, then a school is lifted to safety, a wing is mended and a flyer is guided home",
+        hr: "Snimka igranja igre Touching Echoes: vrata se otvaraju, tim prolazi kroz dva svijeta, zatim spašava školu, popravlja krilo i navodi letača kući",
+      },
+    },
+    action: { label: { en: "See Touching Echoes", hr: "Pogledajte Touching Echoes" }, href: "https://touchingechoes.lumiverse.hr/" },
+    links: [
+      { label: { en: "Read the journal", hr: "Pročitajte dnevnik" }, href: "https://touchingechoes.lumiverse.hr/journal/", external: true },
+      { label: { en: "Press kit", hr: "Materijali za medije" }, href: "https://touchingechoes.lumiverse.hr/press/", external: true },
+    ],
+    facts: [
+      { value: "18", label: { en: "worlds beyond the gate", hr: "svjetova iza vrata" } },
+      { value: "46", label: { en: "missions, twelve of them the main story", hr: "misija, od toga dvanaest u glavnoj priči" } },
+      { value: "3", label: { en: "missions free in the demo, on its way to Steam", hr: "besplatne misije u demoverziji koja stiže na Steam" } },
+    ],
+    stills: [
+      {
+        src: "/work/touching-echoes/choice.webp",
+        width: 1920,
+        height: 1080,
+        alt: { en: "A conversation beside a stranded train, with two choices: fill the cups or wash the wheel", hr: "Razgovor kraj zaglavljenog vlaka i dva izbora: napuniti šalice ili oprati kotač" },
+        caption: { en: "One can of water left. Neither answer is wrong, but people remember it.", hr: "Ostao je samo jedan kanister vode. Nijedan odgovor nije pogrešan, ali ljudi ga pamte." },
+      },
+      {
+        src: "/work/touching-echoes/school-lift.webp",
+        width: 1920,
+        height: 1080,
+        alt: { en: "Six small winged pupils sit on a hanging plank in a forest", hr: "Šest malih krilatih učenika sjedi na visećoj dasci u šumi" },
+        caption: { en: "Every mission has something to mend, move or work out. Here, a school has to balance.", hr: "Svaka misija traži da nešto popravite, pomaknete ili odgonetnete. Ovdje školu treba uravnotežiti." },
+      },
+    ],
+  },
   {
     id: "overserved",
     name: "Overserved",
@@ -29,12 +75,14 @@ export const games: Game[] = [
     video: {
       src: "/packages/evidence/overserved-play.mp4",
       poster: "/packages/evidence/overserved-play.webp",
+      width: 1280,
+      height: 800,
       alt: {
         en: "Overserved being played: users walk an isometric path through a city while towers serve them",
         hr: "Snimka igranja Overserveda: korisnici hodaju izometrijskom stazom kroz grad dok ih tornjevi uslužuju",
       },
     },
-    play: { label: { en: "Play Overserved free", hr: "Zaigrajte Overserved besplatno" }, href: "https://overserved.lumiverse.hr/play/" },
+    action: { label: { en: "Play Overserved free", hr: "Zaigrajte Overserved besplatno" }, href: "https://overserved.lumiverse.hr/play/" },
     links: [
       { label: { en: "How we made it", hr: "Kako smo je napravili" }, href: "/overserved" },
       { label: { en: "Read the devlog", hr: "Pročitajte devlog" }, href: "https://overserved.lumiverse.hr/devlog/", external: true },
