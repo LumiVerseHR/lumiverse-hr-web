@@ -22,7 +22,7 @@ export function Contact({ lang, dict, preset, bare = false }: { lang: Locale; di
     <section
       id="contact"
       className={`${s.section} ${s.wallLight} ${bare ? s.tight : ""}`}
-      aria-labelledby={bare ? "page-title" : "contact-title"}
+      aria-labelledby={bare ? undefined : "contact-title"}
     >
       <div className={`${s.inner} ${styles.layout}`}>
         <div>

@@ -37,7 +37,7 @@ export function Services({
     <section
       id={bare || heading ? undefined : "services"}
       className={`${s.section} ${heading ? "" : s.wallLight} ${bare ? s.tight : ""}`}
-      aria-labelledby={bare ? "page-title" : headId}
+      aria-labelledby={bare ? undefined : headId}
     >
       <div className={s.inner}>
         {!bare && (

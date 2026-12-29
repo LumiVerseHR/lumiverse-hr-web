@@ -30,7 +30,7 @@ export function Flagships({
     <section
       id={bare ? undefined : "work"}
       className={`${s.section} ${s.wallLight} ${bare ? s.tight : ""}`}
-      aria-labelledby={bare ? "page-title" : "work-title"}
+      aria-labelledby={bare ? undefined : "work-title"}
     >
       <div className={s.inner}>
         {!bare && (
